@@ -35,6 +35,4 @@ def is_valid_email(email):
     if domain in _RESERVED_DOMAINS:
         return False
     tld = domain.rsplit(".", 1)[-1]
-    if tld in _RESERVED_TLDS:
-        return False
-    return True
+    return tld not in _RESERVED_TLDS

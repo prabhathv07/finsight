@@ -462,9 +462,9 @@ def render_page(briefing=None, subscriber_count=0, mailing_address=None):
 
     footer_lines = [
         'Not financial advice. Always do your own research. Past performance does not guarantee future results.',
-        'Built by <a href="https://prabhathv07.github.io/">Prabhath Vinay Vipparthi</a> · '
-        '<a href="https://github.com/prabhathv07/finsight">Source on GitHub</a> · '
-        '<a href="https://www.linkedin.com/in/prabhath-vipparthi-90544b225">LinkedIn</a>',
+        ('Built by <a href="https://prabhathv07.github.io/">Prabhath Vinay Vipparthi</a> · '
+         '<a href="https://github.com/prabhathv07/finsight">Source on GitHub</a> · '
+         '<a href="https://www.linkedin.com/in/prabhath-vipparthi-90544b225">LinkedIn</a>'),
     ]
     if mailing_address:
         footer_lines.append(html.escape(mailing_address))

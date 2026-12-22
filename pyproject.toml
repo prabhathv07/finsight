@@ -1,0 +1,7 @@
+[tool.ruff.lint]
+# B008: FastAPI's Depends()/Form() in parameter defaults is the framework's
+# documented dependency-injection idiom, not a mutable-default bug.
+# BLE001: broad excepts are deliberate resilience boundaries (LLM fallback,
+# provider fallback, best-effort email/indexing) and are logged at each site;
+# a dead symbol or model outage must never take down the morning run.
+ignore = ["B008", "BLE001"]

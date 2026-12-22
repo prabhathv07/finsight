@@ -34,7 +34,7 @@ def _md_to_email_html(text):
         block = block.strip()
         if not block:
             continue
-        if block.startswith('<p') or block.startswith('<table'):
+        if block.startswith(('<p', '<table')):
             parts.append(block)
         else:
             block = block.replace('\n', '<br>')
@@ -44,8 +44,8 @@ def _md_to_email_html(text):
 
 def _footer(unsubscribe_url, mailing_address):
     parts = [
-        "Not financial advice. Always do your own research. "
-        "Past performance does not guarantee future results."
+        ("Not financial advice. Always do your own research. "
+         "Past performance does not guarantee future results.")
     ]
     if mailing_address:
         parts.append(html.escape(mailing_address))
