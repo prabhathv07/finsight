@@ -1,6 +1,5 @@
 import datetime as dt
 
-
 from delivery.render import render_html, subject_for
 from delivery.send import Recipient, send_briefing
 

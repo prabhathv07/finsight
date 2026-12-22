@@ -8,11 +8,9 @@ logic.
 import json
 from unittest.mock import MagicMock, patch
 
-
 from ingestion.daily_pull import FallbackProvider
 from ingestion.providers.base import Quote
 from ingestion.providers.polygon_provider import PolygonProvider, _polygon_ticker
-
 
 # ── ticker normalization ──────────────────────────────────────────────────────
 

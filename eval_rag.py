@@ -63,11 +63,10 @@ EVAL_SET = [
 def main():
     db_url = os.environ.get("DATABASE_URL", "sqlite:///./demo.db")
     api_key = os.environ.get("GEMINI_API_KEY", "")
-    embed_model = os.environ.get("EMBED_MODEL", "text-embedding-004")
+    embed_model = os.environ.get("EMBED_MODEL", "gemini-embedding-001")
 
-    from core.db import reset_engine_for_tests, get_session_factory
+    from core.db import get_engine, get_session_factory, reset_engine_for_tests
     from core.models import Base
-    from core.db import get_engine
 
     if "sqlite" in db_url:
         reset_engine_for_tests(db_url)

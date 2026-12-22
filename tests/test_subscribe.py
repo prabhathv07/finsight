@@ -1,11 +1,11 @@
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 
 from api.main import app, get_backend, get_commentator, limit_signups
 from core import db
 from core.models import Base, Subscriber
 from delivery import subscribers
-from sqlalchemy import select
 
 
 class CaptureBackend:

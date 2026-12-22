@@ -13,7 +13,6 @@ from core.models import Briefing
 from rag.answer import build_context
 from rag.store import index_briefing, retrieve
 
-
 # Minimum cosine similarity for a chunk to be passed to the answerer.
 # Chosen by inspecting score distributions on sample briefing questions
 # against an earlier embedding model; production now embeds with

@@ -25,8 +25,7 @@ def strip_code_fence(text):
     text = text.strip()
     if text.startswith("```"):
         text = text.split("```", 2)[1]
-        if text.startswith("html"):
-            text = text[4:]
+        text = text.removeprefix("html")
         text = text.strip()
     return text
 

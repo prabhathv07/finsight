@@ -1,8 +1,8 @@
 """Public page render."""
 
+import datetime as dt
 import html
 import re
-
 
 # ── Markdown → HTML ───────────────────────────────────────────────────────────
 
@@ -429,17 +429,43 @@ def _commentary_block(briefing):
     </div>'''
 
 
+def _is_fresh(briefing, today=None):
+    """Fresh = latest briefing is from today or the previous business day.
+
+    A stale briefing must never wear a pulsing "Live" badge: honesty about
+    freshness is the whole point of a system that claims to run unattended.
+    """
+    if briefing is None or not getattr(briefing, 'run_date', None):
+        return False
+    today = today or dt.date.today()
+    age = (today - briefing.run_date).days
+    if age <= 1:
+        return True
+    # Monday morning: Friday's briefing is the latest possible.
+    return today.weekday() == 0 and age <= 3
+
+
 def render_page(briefing=None, subscriber_count=0, mailing_address=None):
-    live_chip = ''
-    if briefing:
+    # subscriber_count is accepted for call-site compatibility but never
+    # displayed: a small public count undercuts credibility.
+    if briefing and _is_fresh(briefing):
         live_chip = '<span class="live-chip"><span class="dot"></span>Live</span>'
-
+    elif briefing and getattr(briefing, 'run_date', None):
+        live_chip = (
+            '<span class="live-chip" style="color:var(--yellow);'
+            'background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.3)">'
+            f'Last briefing {briefing.run_date.strftime("%b %d, %Y")}</span>'
+        )
+    else:
+        live_chip = ''
     count_html = ''
-    if subscriber_count > 0:
-        noun = 'subscriber' if subscriber_count == 1 else 'subscribers'
-        count_html = f'<p class="subscriber-count">{subscriber_count} {noun} receive this each morning</p>'
 
-    footer_lines = ['Not financial advice. Always do your own research. Past performance does not guarantee future results.']
+    footer_lines = [
+        'Not financial advice. Always do your own research. Past performance does not guarantee future results.',
+        'Built by <a href="https://prabhathv07.github.io/">Prabhath Vinay Vipparthi</a> · '
+        '<a href="https://github.com/prabhathv07/finsight">Source on GitHub</a> · '
+        '<a href="https://www.linkedin.com/in/prabhath-vipparthi-90544b225">LinkedIn</a>',
+    ]
     if mailing_address:
         footer_lines.append(html.escape(mailing_address))
 

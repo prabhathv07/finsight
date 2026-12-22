@@ -1,7 +1,7 @@
 <h1 align="center">FinSight — Pre-Market Intelligence Platform</h1>
 
 <p align="center">
-  <b>FastAPI · PostgreSQL + pgvector · Gemini 2.5 Flash · RAG Q&A · Resend · Render</b>
+  <b>FastAPI · PostgreSQL + pgvector · Gemini 2.5 Flash · RAG Q&A · Brevo · Render</b>
   <br/>
   Live at <a href="https://prabhathv07.github.io/finsight/">prabhathv07.github.io/finsight</a>
   <br/><br/>
@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/FastAPI-0.110-009688?logo=fastapi&logoColor=white" alt="FastAPI">
   <img src="https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
   <img src="https://img.shields.io/badge/Gemini-2.5_Flash-4285F4?logo=google&logoColor=white" alt="Gemini">
-  <img src="https://img.shields.io/badge/Tests-68_passing-brightgreen?logo=pytest&logoColor=white" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-104_passing-brightgreen?logo=pytest&logoColor=white" alt="Tests">
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT">
   </a>
@@ -29,9 +29,9 @@ FinSight is a production pre-market briefing system that runs automatically ever
 - **Ingests ~130 symbols** across 5 categories every weekday via yfinance with a Polygon.io keyed fallback
 - **Computes RSI-14, MA9/MA20/MA50, and 20-day sparklines** per watchlist symbol; identifies the top-5 gainers and top-5 losers from a 71-symbol mover universe
 - **Generates pre-market commentary** with Gemini 2.5 Flash — every call is logged with the exact prompt, output, model name, latency, and status; failures fall back to a template so the briefing always sends
-- **Retrieval-augmented Q&A** — each briefing is chunked and embedded (`text-embedding-004`) into a pgvector column; `POST /ask` retrieves the most relevant past chunks and answers with inline date citations
-- **Delivers HTML email** via Resend (production) or Gmail SMTP (local) with double opt-in and per-address unsubscribe tokens
-- **68 tests** across 9 modules — fully offline using SQLite and deterministic fakes; no network or API keys needed
+- **Retrieval-augmented Q&A** — each briefing is chunked and embedded (`gemini-embedding-001`, 3072-dim) into a pgvector column; `POST /ask` retrieves the most relevant past chunks and answers with inline date citations
+- **Delivers HTML email** via Brevo (production, HTTPS — Render blocks SMTP) or Gmail SMTP (local); Resend remains a supported backend with double opt-in and per-address unsubscribe tokens
+- **104 tests** across 12 modules — fully offline using SQLite and deterministic fakes; no network or API keys needed
 
 ---
 
@@ -66,7 +66,7 @@ GitHub Actions cron  (14:00 UTC, Mon–Fri)
           │                                                        │ │ │
           └── DELIVERY ─────────────────────────────────────────────┘─┘─┘
               render.py — build HTML email
-              backends.py — ResendBackend (prod) / SMTPBackend (local)
+              backends.py — BrevoBackend (prod) / ResendBackend / SMTPBackend (local)
               send.py — deliver to confirmed subscribers + EMAIL_TO
 
           FastAPI service (always running on Render)
@@ -94,7 +94,7 @@ GitHub Actions cron  (14:00 UTC, Mon–Fri)
 | Test suite | SQLite in-process | Same Python cosine path — zero setup, fully offline |
 | Production (Render + Neon) | PostgreSQL 16 + pgvector | `embedding <=> query` — native HNSW cosine index |
 
-The ORM model uses `with_variant` so the `Vector(768)` column silently degrades to a JSON column on SQLite. Everything works on either backend; the only difference is query speed at scale. **If you are running the quick-start below, you do not need Docker or Postgres** — set `DATABASE_URL=sqlite:///./demo.db` and skip step 2.
+The ORM model uses `with_variant` so the `Vector(3072)` column silently degrades to a JSON column on SQLite. Everything works on either backend; the only difference is query speed at scale. **If you are running the quick-start below, you do not need Docker or Postgres** — set `DATABASE_URL=sqlite:///./demo.db` and skip step 2.
 
 ---
 
@@ -149,9 +149,9 @@ Every row stores the exact prompt input, the raw output, model name, latency, an
 
 The daily pipeline already accumulates one analysed briefing per weekday in Postgres. The RAG layer turns that corpus into something queryable without changing the existing `ingestion → features → analysis → delivery` flow.
 
-**Write path.** When a briefing is stored, `rag.chunk.chunk_briefing` splits it into chunks — the structured summary input is kept whole; the commentary is broken on blank lines with short fragments merged forward. Each chunk is embedded with Gemini `text-embedding-004` (768-dim) and written to `briefing_chunks`. Indexing is idempotent per briefing. Embedding is best-effort: a failure there never prevents the briefing row from being written.
+**Write path.** When a briefing is stored, `rag.chunk.chunk_briefing` splits it into chunks — the structured summary input is kept whole; the commentary is broken on blank lines with short fragments merged forward. Each chunk is embedded with Gemini `gemini-embedding-001` (3072-dim) and written to `briefing_chunks`. Indexing is idempotent per briefing. Embedding is best-effort: a failure there never prevents the briefing row from being written.
 
-**Storage.** The embedding lives in a pgvector `Vector(768)` column with cosine indexing on Postgres. Under SQLite (the test suite) the same column degrades to JSON via `with_variant`, and similarity is computed in plain Python — so offline tests need no extension, no key, no network.
+**Storage.** The embedding lives in a pgvector `Vector(3072)` column with cosine indexing on Postgres. Under SQLite (the test suite) the same column degrades to JSON via `with_variant`, and similarity is computed in plain Python — so offline tests need no extension, no key, no network.
 
 **Read path.** `POST /ask` embeds the question, retrieves the top-k closest chunks (`embedding <=> query` on Postgres, a cosine scan on SQLite), assembles a date-labelled context block, and passes it to Gemini to answer using only those excerpts — with inline date citations like `(2026-01-06)`. The response includes both the answer and the source chunks with similarity scores, so every answer is traceable.
 
@@ -180,7 +180,7 @@ Two backends share a common `send(subject, html, recipient)` interface:
 
 ## Test Suite
 
-**68 tests · 9 modules · fully offline** — SQLite in-process, fake providers, no API keys.
+**104 tests · 12 modules · fully offline** — SQLite in-process, fake providers, no API keys.
 
 | Module | What it covers |
 |---|---|
@@ -209,11 +209,11 @@ python -m pytest
 | Language | Python 3.11+ |
 | API framework | FastAPI 0.110 + uvicorn |
 | Database | PostgreSQL (Neon in production) · SQLAlchemy 2.0 · psycopg2 |
-| Vector search | pgvector — `Vector(768)` column, cosine distance; SQLite fallback for tests |
+| Vector search | pgvector — `Vector(3072)` column, cosine distance; SQLite fallback for tests |
 | ORM models | `RawQuote` · `Indicator` · `Briefing` · `Subscriber` · `BriefingChunk` |
-| LLM / embeddings | Gemini 2.5 Flash (commentary) · `text-embedding-004` (RAG) via `google-genai` |
+| LLM / embeddings | Gemini 2.5 Flash (commentary) · `gemini-embedding-001` (RAG) via `google-genai` |
 | Data providers | yfinance 0.2.40+ (primary) · Polygon.io REST (keyed fallback) |
-| Email | Resend (production) · smtplib / Gmail (local) |
+| Email | Brevo (production) · Resend (supported) · smtplib / Gmail (local) |
 | Infrastructure | Docker · Render (web service) · Neon (Postgres) |
 | CI/CD | GitHub Actions — tests on push · daily briefing cron 14:00 UTC weekdays |
 | Local dev DB | Docker Compose (`infra/docker-compose.yml`) |
@@ -266,7 +266,7 @@ finsight/
 │   ├── docker-compose.yml       # local Postgres on port 5433 (with pgvector)
 │   ├── render.yaml              # Render blueprint (web service config)
 │   └── init_db.py               # table creation helper
-├── tests/                       # 68 tests — 9 modules, all offline
+├── tests/                       # 104 tests — 12 modules, all offline
 ├── .github/workflows/
 │   ├── ci.yml                   # pytest on every push
 │   └── daily.yml                # cron 14:00 UTC Mon–Fri → run_briefing.py
@@ -365,8 +365,8 @@ No Postgres, no network, no API keys — the suite runs entirely on SQLite with 
 | `DATABASE_URL` | local Postgres | SQLAlchemy connection string |
 | `GEMINI_API_KEY` | *(required for analysis/RAG)* | Gemini API key from Google AI Studio |
 | `GEMINI_MODEL` | `gemini-2.5-flash` | Model for commentary and `/ask` answers |
-| `EMBED_MODEL` | `text-embedding-004` | Gemini embedding model for RAG indexing |
-| `EMBED_DIM` | `768` | Embedding dimension — must match the model and pgvector column |
+| `EMBED_MODEL` | `gemini-embedding-001` | Gemini embedding model for RAG indexing |
+| `EMBED_DIM` | `3072` | Embedding dimension — must match the model and pgvector column |
 | `RAG_TOP_K` | `5` | Default number of chunks retrieved per `/ask` request |
 | `POLYGON_API_KEY` | *(empty = yfinance only)* | Enables Polygon.io as the primary equity provider |
 | `EMAIL_BACKEND` | `smtp` | `smtp` for Gmail · `resend` for production |
@@ -410,7 +410,7 @@ Full step-by-step in [`DEPLOY.md`](DEPLOY.md). Quick summary:
 |---|---|---|
 | Web service | [Render](https://render.com) (free tier) | Dockerized; health check at `/health`; blueprint at `infra/render.yaml` |
 | Database | [Neon](https://neon.tech) (free tier) | Postgres with pgvector — does not expire like Render's built-in Postgres |
-| Email | [Resend](https://resend.com) (free tier) | Set `EMAIL_BACKEND=resend` and `RESEND_API_KEY` |
+| Email | [Brevo](https://www.brevo.com) (free tier, HTTPS) | Set `EMAIL_BACKEND=brevo` and `BREVO_API_KEY`; Render free tier blocks outbound SMTP |
 
 The `Dockerfile` runs `python infra/init_db.py` on startup to create all tables including `briefing_chunks`, so schema bootstrap is automatic on first deploy.
 

@@ -19,13 +19,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select as sa_select
 from sqlalchemy.exc import IntegrityError
 
-from core.models import Subscriber
-
 from analysis.llm import GeminiCommentator
 from analysis.service import generate_and_store
 from analysis.store import briefing_for, latest_briefing
 from core.config import get_settings
 from core.db import get_session_factory
+from core.models import Subscriber
 from dashboard.page import render_message, render_page
 from delivery import subscribers
 from delivery.backends import backend_from_settings
