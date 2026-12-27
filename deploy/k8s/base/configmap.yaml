@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: finsight-config
+data:
+  PORT: "8000"
+  GEMINI_MODEL: gemini-2.5-flash
+  EMBED_MODEL: gemini-embedding-001
+  EMBED_DIM: "3072"
+  RAG_TOP_K: "5"
+  EMAIL_BACKEND: brevo
+  EMAIL_FROM: replace-with-sender@example.com
+  MAILING_ADDRESS: replace-with-mailing-address
+  PUBLIC_BASE_URL: https://finsight.example.com
+  FINSIGHT_TZ: America/Chicago

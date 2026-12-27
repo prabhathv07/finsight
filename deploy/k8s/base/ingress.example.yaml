@@ -1,0 +1,23 @@
+# Example only. This file is not included in kustomization.yaml. Add it in an
+# overlay after choosing a real host, ingress class, and TLS issuer.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: finsight-api
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - finsight.example.com
+      secretName: finsight-tls
+  rules:
+    - host: finsight.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: finsight-api
+                port:
+                  name: http
