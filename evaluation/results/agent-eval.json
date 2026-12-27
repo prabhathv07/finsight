@@ -1,0 +1,960 @@
+{
+  "dataset": {
+    "name": "finsight-deterministic-agent-fixture-v1",
+    "description": "Labeled offline tool-selection cases for the deterministic FinSight router. Sample data only; not an LLM evaluation.",
+    "cases": 24,
+    "production_data": false
+  },
+  "router": "deterministic rule-based router/mock (not an LLM)",
+  "data_mode": "sample",
+  "metrics": {
+    "tool_selection_accuracy": 1.0,
+    "symbol_extraction_accuracy": 1.0,
+    "grounded_outcome_accuracy": 1.0,
+    "citation_present_rate_expected_grounded": 1.0,
+    "citation_in_answer_rate_expected_grounded": 1.0
+  },
+  "latency": {
+    "mean_ms": 1.2244710416761488,
+    "median_ms": 0.4454324999869641,
+    "p95_ms": 2.2649192000130824,
+    "min_ms": 0.3029539998351538,
+    "max_ms": 7.123009999986607
+  },
+  "cases": [
+    {
+      "case_id": "a01",
+      "question": "How did semiconductors perform?",
+      "expected_tool": "search_briefings",
+      "selected_tool": "search_briefings",
+      "tool_correct": true,
+      "expected_symbols": [
+        "SOXX"
+      ],
+      "extracted_symbols": [
+        "SOXX"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "Based on the retrieved briefings: Semiconductors were mixed: Broadcom rose on AI networking demand, AMD was flat, and memory shares lagged. SOXX finished near unchanged despite selective chip strength. [sample-2026-06-12-semis-mixed] Semiconductors led a concentrated pre-market rally, with technology strength masking weakness in energy and financials. The main risk was narrow leadership: index futures looked firm, but breadth was poor and a reversal in chip names would leave the open exposed. [sample-2026-06-20-commentary] Futures: NQ=F +1.27%, ES=F +0.64%, RTY=F +1.18%, YM=F -0.14%. Sectors: SOXX +6.62%, XLK +3.04%, XLI +0.73%, XLE -1.65%. Semiconductors: AMD +4.86%, AVGO +4.70%, NVDA +2.95%. Top gainers: SNDK +11.54%, INTC +10.64%, KLAC +8.73%. VIX 16.40 flat. Gold GC=F -1.21%. NVDA RSI 49.9 MA20 211.68. MSFT RSI 18.6 MA20 413.15. [sample-2026-06-20-summary]",
+      "citations": [
+        {
+          "source_id": "sample-2026-06-12-semis-mixed",
+          "citation": "[sample-2026-06-12-semis-mixed]",
+          "run_date": "2026-06-12",
+          "source": "commentary"
+        },
+        {
+          "source_id": "sample-2026-06-20-commentary",
+          "citation": "[sample-2026-06-20-commentary]",
+          "run_date": "2026-06-20",
+          "source": "commentary"
+        },
+        {
+          "source_id": "sample-2026-06-20-summary",
+          "citation": "[sample-2026-06-20-summary]",
+          "run_date": "2026-06-20",
+          "source": "summary"
+        }
+      ]
+    },
+    {
+      "case_id": "a02",
+      "question": "What were the main risks flagged in the briefings?",
+      "expected_tool": "search_briefings",
+      "selected_tool": "search_briefings",
+      "tool_correct": true,
+      "expected_symbols": [],
+      "extracted_symbols": [],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "Based on the retrieved briefings: Alphabet rose on resilient search advertising and faster Google Cloud growth. AI product competition remained the main debate. [sample-2026-06-08-google] Semiconductors led a concentrated pre-market rally, with technology strength masking weakness in energy and financials. The main risk was narrow leadership: index futures looked firm, but breadth was poor and a reversal in chip names would leave the open exposed. [sample-2026-06-20-commentary]",
+      "citations": [
+        {
+          "source_id": "sample-2026-06-08-google",
+          "citation": "[sample-2026-06-08-google]",
+          "run_date": "2026-06-08",
+          "source": "commentary"
+        },
+        {
+          "source_id": "sample-2026-06-20-commentary",
+          "citation": "[sample-2026-06-20-commentary]",
+          "run_date": "2026-06-20",
+          "source": "commentary"
+        }
+      ]
+    },
+    {
+      "case_id": "a03",
+      "question": "Why did utilities lag when yields rose?",
+      "expected_tool": "search_briefings",
+      "selected_tool": "search_briefings",
+      "tool_correct": true,
+      "expected_symbols": [],
+      "extracted_symbols": [],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "Based on the retrieved briefings: Utilities lagged because higher Treasury yields reduced the appeal of dividend-paying, rate-sensitive stocks. The sector underperformed even though defensive healthcare was resilient. [sample-2026-06-18-utilities] Treasury yields climbed after firm inflation data, pressuring growth stocks and long-duration technology valuations. The 10-year yield moved higher while Nasdaq futures slipped. [sample-2026-06-11-yields] Real estate shares slipped as Treasury yields rose. Higher financing costs weighed on REIT valuations despite stable occupancy. [sample-2026-06-03-real-estate]",
+      "citations": [
+        {
+          "source_id": "sample-2026-06-18-utilities",
+          "citation": "[sample-2026-06-18-utilities]",
+          "run_date": "2026-06-18",
+          "source": "commentary"
+        },
+        {
+          "source_id": "sample-2026-06-11-yields",
+          "citation": "[sample-2026-06-11-yields]",
+          "run_date": "2026-06-11",
+          "source": "commentary"
+        },
+        {
+          "source_id": "sample-2026-06-03-real-estate",
+          "citation": "[sample-2026-06-03-real-estate]",
+          "run_date": "2026-06-03",
+          "source": "commentary"
+        }
+      ]
+    },
+    {
+      "case_id": "a04",
+      "question": "What happened with Tesla deliveries and margins?",
+      "expected_tool": "search_briefings",
+      "selected_tool": "search_briefings",
+      "tool_correct": true,
+      "expected_symbols": [
+        "TSLA"
+      ],
+      "extracted_symbols": [
+        "TSLA"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "Based on the retrieved briefings: Tesla fell after deliveries missed expectations and price cuts pressured automotive margins. Energy storage growth only partly offset the vehicle concern. [sample-2026-06-05-tesla]",
+      "citations": [
+        {
+          "source_id": "sample-2026-06-05-tesla",
+          "citation": "[sample-2026-06-05-tesla]",
+          "run_date": "2026-06-05",
+          "source": "commentary"
+        }
+      ]
+    },
+    {
+      "case_id": "a05",
+      "question": "How did Bitcoin and Ether trade?",
+      "expected_tool": "search_briefings",
+      "selected_tool": "search_briefings",
+      "tool_correct": true,
+      "expected_symbols": [],
+      "extracted_symbols": [],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "Based on the retrieved briefings: Bitcoin and Ether rose as risk appetite improved. Crypto strength matched firmer equity futures and a softer dollar. [sample-2026-06-02-crypto]",
+      "citations": [
+        {
+          "source_id": "sample-2026-06-02-crypto",
+          "citation": "[sample-2026-06-02-crypto]",
+          "run_date": "2026-06-02",
+          "source": "commentary"
+        }
+      ]
+    },
+    {
+      "case_id": "a06",
+      "question": "Show NVDA price history for recent sessions",
+      "expected_tool": "get_symbol_history",
+      "selected_tool": "get_symbol_history",
+      "tool_correct": true,
+      "expected_symbols": [
+        "NVDA"
+      ],
+      "extracted_symbols": [
+        "NVDA"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "NVDA latest stored point is 2026-06-20: price 205.0, change 2.0%, RSI 49.9 [sample-market:2026-06-20:NVDA]. The returned window starts 2026-06-15 [sample-market:2026-06-15:NVDA].",
+      "citations": [
+        {
+          "source_id": "sample-market:2026-06-15:NVDA",
+          "citation": "[sample-market:2026-06-15:NVDA]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-16:NVDA",
+          "citation": "[sample-market:2026-06-16:NVDA]",
+          "run_date": "2026-06-16",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-17:NVDA",
+          "citation": "[sample-market:2026-06-17:NVDA]",
+          "run_date": "2026-06-17",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-18:NVDA",
+          "citation": "[sample-market:2026-06-18:NVDA]",
+          "run_date": "2026-06-18",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-19:NVDA",
+          "citation": "[sample-market:2026-06-19:NVDA]",
+          "run_date": "2026-06-19",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:NVDA",
+          "citation": "[sample-market:2026-06-20:NVDA]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    },
+    {
+      "case_id": "a07",
+      "question": "What is MSFT recent prices trend?",
+      "expected_tool": "get_symbol_history",
+      "selected_tool": "get_symbol_history",
+      "tool_correct": true,
+      "expected_symbols": [
+        "MSFT"
+      ],
+      "extracted_symbols": [
+        "MSFT"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "MSFT latest stored point is 2026-06-20: price 420.0, change -1.4%, RSI 18.6 [sample-market:2026-06-20:MSFT]. The returned window starts 2026-06-15 [sample-market:2026-06-15:MSFT].",
+      "citations": [
+        {
+          "source_id": "sample-market:2026-06-15:MSFT",
+          "citation": "[sample-market:2026-06-15:MSFT]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-16:MSFT",
+          "citation": "[sample-market:2026-06-16:MSFT]",
+          "run_date": "2026-06-16",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-17:MSFT",
+          "citation": "[sample-market:2026-06-17:MSFT]",
+          "run_date": "2026-06-17",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-18:MSFT",
+          "citation": "[sample-market:2026-06-18:MSFT]",
+          "run_date": "2026-06-18",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-19:MSFT",
+          "citation": "[sample-market:2026-06-19:MSFT]",
+          "run_date": "2026-06-19",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:MSFT",
+          "citation": "[sample-market:2026-06-20:MSFT]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    },
+    {
+      "case_id": "a08",
+      "question": "Show JPM history over the past sessions",
+      "expected_tool": "get_symbol_history",
+      "selected_tool": "get_symbol_history",
+      "tool_correct": true,
+      "expected_symbols": [
+        "JPM"
+      ],
+      "extracted_symbols": [
+        "JPM"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "JPM latest stored point is 2026-06-20: price 245.0, change 0.5%, RSI 55.0 [sample-market:2026-06-20:JPM]. The returned window starts 2026-06-15 [sample-market:2026-06-15:JPM].",
+      "citations": [
+        {
+          "source_id": "sample-market:2026-06-15:JPM",
+          "citation": "[sample-market:2026-06-15:JPM]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-16:JPM",
+          "citation": "[sample-market:2026-06-16:JPM]",
+          "run_date": "2026-06-16",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-17:JPM",
+          "citation": "[sample-market:2026-06-17:JPM]",
+          "run_date": "2026-06-17",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-18:JPM",
+          "citation": "[sample-market:2026-06-18:JPM]",
+          "run_date": "2026-06-18",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-19:JPM",
+          "citation": "[sample-market:2026-06-19:JPM]",
+          "run_date": "2026-06-19",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:JPM",
+          "citation": "[sample-market:2026-06-20:JPM]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    },
+    {
+      "case_id": "a09",
+      "question": "Compare NVDA versus MSFT",
+      "expected_tool": "compare_symbols",
+      "selected_tool": "compare_symbols",
+      "tool_correct": true,
+      "expected_symbols": [
+        "NVDA",
+        "MSFT"
+      ],
+      "extracted_symbols": [
+        "NVDA",
+        "MSFT"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "NVDA: latest 205.0 on 2026-06-20, window return 10.4109%, RSI 49.9 [sample-market:2026-06-20:NVDA]; MSFT: latest 420.0 on 2026-06-20, window return -6.8075%, RSI 18.6 [sample-market:2026-06-20:MSFT].",
+      "citations": [
+        {
+          "source_id": "sample-market:2026-06-15:NVDA",
+          "citation": "[sample-market:2026-06-15:NVDA]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:NVDA",
+          "citation": "[sample-market:2026-06-20:NVDA]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-15:MSFT",
+          "citation": "[sample-market:2026-06-15:MSFT]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:MSFT",
+          "citation": "[sample-market:2026-06-20:MSFT]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    },
+    {
+      "case_id": "a10",
+      "question": "Compare AMD against AVGO",
+      "expected_tool": "compare_symbols",
+      "selected_tool": "compare_symbols",
+      "tool_correct": true,
+      "expected_symbols": [
+        "AMD",
+        "AVGO"
+      ],
+      "extracted_symbols": [
+        "AMD",
+        "AVGO"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "AMD: latest 150.0 on 2026-06-20, window return 9.3294%, RSI 58.0 [sample-market:2026-06-20:AMD]; AVGO: latest 165.0 on 2026-06-20, window return 7.7305%, RSI 61.0 [sample-market:2026-06-20:AVGO].",
+      "citations": [
+        {
+          "source_id": "sample-market:2026-06-15:AMD",
+          "citation": "[sample-market:2026-06-15:AMD]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:AMD",
+          "citation": "[sample-market:2026-06-20:AMD]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-15:AVGO",
+          "citation": "[sample-market:2026-06-15:AVGO]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:AVGO",
+          "citation": "[sample-market:2026-06-20:AVGO]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    },
+    {
+      "case_id": "a11",
+      "question": "Compare AAPL, AMZN and META relative to each other",
+      "expected_tool": "compare_symbols",
+      "selected_tool": "compare_symbols",
+      "tool_correct": true,
+      "expected_symbols": [
+        "AAPL",
+        "AMZN",
+        "META"
+      ],
+      "extracted_symbols": [
+        "AAPL",
+        "AMZN",
+        "META"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "AAPL: latest 210.0 on 2026-06-20, window return 2.016%, RSI 52.0 [sample-market:2026-06-20:AAPL]; AMZN: latest 205.0 on 2026-06-20, window return 3.551%, RSI 57.0 [sample-market:2026-06-20:AMZN]; META: latest 610.0 on 2026-06-20, window return 4.581%, RSI 59.0 [sample-market:2026-06-20:META].",
+      "citations": [
+        {
+          "source_id": "sample-market:2026-06-15:AAPL",
+          "citation": "[sample-market:2026-06-15:AAPL]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:AAPL",
+          "citation": "[sample-market:2026-06-20:AAPL]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-15:AMZN",
+          "citation": "[sample-market:2026-06-15:AMZN]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:AMZN",
+          "citation": "[sample-market:2026-06-20:AMZN]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-15:META",
+          "citation": "[sample-market:2026-06-15:META]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:META",
+          "citation": "[sample-market:2026-06-20:META]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    },
+    {
+      "case_id": "a12",
+      "question": "Explain what RSI means for NVDA",
+      "expected_tool": "explain_indicator",
+      "selected_tool": "explain_indicator",
+      "tool_correct": true,
+      "expected_symbols": [
+        "NVDA"
+      ],
+      "extracted_symbols": [
+        "NVDA"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "Relative Strength Index (RSI-14) compares average gains with average losses over 14 periods on a 0-100 scale. Readings above 70 are commonly treated as overbought and below 30 as oversold; trend context still matters. NVDA is currently in the neutral zone. [finsight-indicator-definition:RSI] Latest NVDA RSI is 49.9 on 2026-06-20 [sample-market:2026-06-20:NVDA].",
+      "citations": [
+        {
+          "source_id": "finsight-indicator-definition:RSI",
+          "citation": "[finsight-indicator-definition:RSI]",
+          "run_date": null,
+          "source": "indicator_definition"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:NVDA",
+          "citation": "[sample-market:2026-06-20:NVDA]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    },
+    {
+      "case_id": "a13",
+      "question": "What does MA20 mean?",
+      "expected_tool": "explain_indicator",
+      "selected_tool": "explain_indicator",
+      "tool_correct": true,
+      "expected_symbols": [],
+      "extracted_symbols": [],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "MA20 is the simple moving average of the last 20 closing prices. Price above MA20 suggests a positive one-month trend; below it suggests a weaker trend. [finsight-indicator-definition:MA20]",
+      "citations": [
+        {
+          "source_id": "finsight-indicator-definition:MA20",
+          "citation": "[finsight-indicator-definition:MA20]",
+          "run_date": null,
+          "source": "indicator_definition"
+        }
+      ]
+    },
+    {
+      "case_id": "a14",
+      "question": "Interpret MA50 for MSFT",
+      "expected_tool": "explain_indicator",
+      "selected_tool": "explain_indicator",
+      "tool_correct": true,
+      "expected_symbols": [
+        "MSFT"
+      ],
+      "extracted_symbols": [
+        "MSFT"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "MA50 is the simple moving average of the last 50 closing prices. Price above MA50 suggests a stronger medium-term trend; below it suggests medium-term weakness. [finsight-indicator-definition:MA50] Latest MSFT MA50 is 403.2 on 2026-06-20 [sample-market:2026-06-20:MSFT].",
+      "citations": [
+        {
+          "source_id": "finsight-indicator-definition:MA50",
+          "citation": "[finsight-indicator-definition:MA50]",
+          "run_date": null,
+          "source": "indicator_definition"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:MSFT",
+          "citation": "[sample-market:2026-06-20:MSFT]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    },
+    {
+      "case_id": "a15",
+      "question": "Explain MA9 for AMD",
+      "expected_tool": "explain_indicator",
+      "selected_tool": "explain_indicator",
+      "tool_correct": true,
+      "expected_symbols": [
+        "AMD"
+      ],
+      "extracted_symbols": [
+        "AMD"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "MA9 is the simple moving average of the last 9 closing prices. Price above MA9 suggests short-term strength; below it suggests short-term weakness. [finsight-indicator-definition:MA9] Latest AMD MA9 is 149.25 on 2026-06-20 [sample-market:2026-06-20:AMD].",
+      "citations": [
+        {
+          "source_id": "finsight-indicator-definition:MA9",
+          "citation": "[finsight-indicator-definition:MA9]",
+          "run_date": null,
+          "source": "indicator_definition"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:AMD",
+          "citation": "[sample-market:2026-06-20:AMD]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    },
+    {
+      "case_id": "a16",
+      "question": "Which sectors were leading pre-market?",
+      "expected_tool": "search_briefings",
+      "selected_tool": "search_briefings",
+      "tool_correct": true,
+      "expected_symbols": [],
+      "extracted_symbols": [],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "Based on the retrieved briefings: Healthcare acted defensively as investors rotated away from growth. Managed-care and pharmaceutical shares held up better than the index during a cautious pre-market session. [sample-2026-06-18-healthcare] Semiconductors led a concentrated pre-market rally, with technology strength masking weakness in energy and financials. The main risk was narrow leadership: index futures looked firm, but breadth was poor and a reversal in chip names would leave the open exposed. [sample-2026-06-20-commentary] Futures: NQ=F +1.27%, ES=F +0.64%, RTY=F +1.18%, YM=F -0.14%. Sectors: SOXX +6.62%, XLK +3.04%, XLI +0.73%, XLE -1.65%. Semiconductors: AMD +4.86%, AVGO +4.70%, NVDA +2.95%. Top gainers: SNDK +11.54%, INTC +10.64%, KLAC +8.73%. VIX 16.40 flat. Gold GC=F -1.21%. NVDA RSI 49.9 MA20 211.68. MSFT RSI 18.6 MA20 413.15. [sample-2026-06-20-summary]",
+      "citations": [
+        {
+          "source_id": "sample-2026-06-18-healthcare",
+          "citation": "[sample-2026-06-18-healthcare]",
+          "run_date": "2026-06-18",
+          "source": "commentary"
+        },
+        {
+          "source_id": "sample-2026-06-20-commentary",
+          "citation": "[sample-2026-06-20-commentary]",
+          "run_date": "2026-06-20",
+          "source": "commentary"
+        },
+        {
+          "source_id": "sample-2026-06-20-summary",
+          "citation": "[sample-2026-06-20-summary]",
+          "run_date": "2026-06-20",
+          "source": "summary"
+        }
+      ]
+    },
+    {
+      "case_id": "a17",
+      "question": "Why did crude oil fall after inventories built?",
+      "expected_tool": "search_briefings",
+      "selected_tool": "search_briefings",
+      "tool_correct": true,
+      "expected_symbols": [],
+      "extracted_symbols": [],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "Based on the retrieved briefings: Crude oil fell after inventories built more than expected. Energy producers declined as the inventory report raised oversupply concerns. [sample-2026-06-11-oil-inventories] Energy shares rebounded as crude oil rose on tighter supply expectations. Oil producers and services names outperformed while the broader market was mixed. [sample-2026-06-19-energy] Tesla fell after deliveries missed expectations and price cuts pressured automotive margins. Energy storage growth only partly offset the vehicle concern. [sample-2026-06-05-tesla]",
+      "citations": [
+        {
+          "source_id": "sample-2026-06-11-oil-inventories",
+          "citation": "[sample-2026-06-11-oil-inventories]",
+          "run_date": "2026-06-11",
+          "source": "commentary"
+        },
+        {
+          "source_id": "sample-2026-06-19-energy",
+          "citation": "[sample-2026-06-19-energy]",
+          "run_date": "2026-06-19",
+          "source": "commentary"
+        },
+        {
+          "source_id": "sample-2026-06-05-tesla",
+          "citation": "[sample-2026-06-05-tesla]",
+          "run_date": "2026-06-05",
+          "source": "commentary"
+        }
+      ]
+    },
+    {
+      "case_id": "a18",
+      "question": "How did communication services outperform?",
+      "expected_tool": "search_briefings",
+      "selected_tool": "search_briefings",
+      "tool_correct": true,
+      "expected_symbols": [],
+      "extracted_symbols": [],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "Based on the retrieved briefings: Communication services outperformed as Meta, Alphabet, and Netflix rose on advertising and streaming strength. [sample-2026-06-03-communication] Apple rose as services growth and a stronger device upgrade cycle offset cautious hardware commentary. App Store and subscription revenue were the focus. [sample-2026-06-09-apple] Energy shares rebounded as crude oil rose on tighter supply expectations. Oil producers and services names outperformed while the broader market was mixed. [sample-2026-06-19-energy]",
+      "citations": [
+        {
+          "source_id": "sample-2026-06-03-communication",
+          "citation": "[sample-2026-06-03-communication]",
+          "run_date": "2026-06-03",
+          "source": "commentary"
+        },
+        {
+          "source_id": "sample-2026-06-09-apple",
+          "citation": "[sample-2026-06-09-apple]",
+          "run_date": "2026-06-09",
+          "source": "commentary"
+        },
+        {
+          "source_id": "sample-2026-06-19-energy",
+          "citation": "[sample-2026-06-19-energy]",
+          "run_date": "2026-06-19",
+          "source": "commentary"
+        }
+      ]
+    },
+    {
+      "case_id": "a19",
+      "question": "Show SOXX history for recent sessions",
+      "expected_tool": "get_symbol_history",
+      "selected_tool": "get_symbol_history",
+      "tool_correct": true,
+      "expected_symbols": [
+        "SOXX"
+      ],
+      "extracted_symbols": [
+        "SOXX"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "SOXX latest stored point is 2026-06-20: price 250.0, change 2.4%, RSI 63.0 [sample-market:2026-06-20:SOXX]. The returned window starts 2026-06-15 [sample-market:2026-06-15:SOXX].",
+      "citations": [
+        {
+          "source_id": "sample-market:2026-06-15:SOXX",
+          "citation": "[sample-market:2026-06-15:SOXX]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-16:SOXX",
+          "citation": "[sample-market:2026-06-16:SOXX]",
+          "run_date": "2026-06-16",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-17:SOXX",
+          "citation": "[sample-market:2026-06-17:SOXX]",
+          "run_date": "2026-06-17",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-18:SOXX",
+          "citation": "[sample-market:2026-06-18:SOXX]",
+          "run_date": "2026-06-18",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-19:SOXX",
+          "citation": "[sample-market:2026-06-19:SOXX]",
+          "run_date": "2026-06-19",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:SOXX",
+          "citation": "[sample-market:2026-06-20:SOXX]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    },
+    {
+      "case_id": "a20",
+      "question": "Compare SOXX versus XLE",
+      "expected_tool": "compare_symbols",
+      "selected_tool": "compare_symbols",
+      "tool_correct": true,
+      "expected_symbols": [
+        "SOXX",
+        "XLE"
+      ],
+      "extracted_symbols": [
+        "SOXX",
+        "XLE"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "SOXX: latest 250.0 on 2026-06-20, window return 12.5923%, RSI 63.0 [sample-market:2026-06-20:SOXX]; XLE: latest 92.0 on 2026-06-20, window return -3.4526%, RSI 43.0 [sample-market:2026-06-20:XLE].",
+      "citations": [
+        {
+          "source_id": "sample-market:2026-06-15:SOXX",
+          "citation": "[sample-market:2026-06-15:SOXX]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:SOXX",
+          "citation": "[sample-market:2026-06-20:SOXX]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-15:XLE",
+          "citation": "[sample-market:2026-06-15:XLE]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:XLE",
+          "citation": "[sample-market:2026-06-20:XLE]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    },
+    {
+      "case_id": "a21",
+      "question": "What is the meaning of RSI?",
+      "expected_tool": "explain_indicator",
+      "selected_tool": "explain_indicator",
+      "tool_correct": true,
+      "expected_symbols": [],
+      "extracted_symbols": [],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "Relative Strength Index (RSI-14) compares average gains with average losses over 14 periods on a 0-100 scale. Readings above 70 are commonly treated as overbought and below 30 as oversold; trend context still matters. [finsight-indicator-definition:RSI]",
+      "citations": [
+        {
+          "source_id": "finsight-indicator-definition:RSI",
+          "citation": "[finsight-indicator-definition:RSI]",
+          "run_date": null,
+          "source": "indicator_definition"
+        }
+      ]
+    },
+    {
+      "case_id": "a22",
+      "question": "What did the briefings say about quantum computing breakthroughs?",
+      "expected_tool": "search_briefings",
+      "selected_tool": "search_briefings",
+      "tool_correct": true,
+      "expected_symbols": [],
+      "extracted_symbols": [],
+      "symbol_match": true,
+      "expected_grounded": false,
+      "grounded": false,
+      "grounded_match": true,
+      "citation_present": false,
+      "citation_in_answer": false,
+      "answer": "I could not find relevant briefing evidence for that question.",
+      "citations": []
+    },
+    {
+      "case_id": "a23",
+      "question": "Show ZZZZ history for recent sessions",
+      "expected_tool": "get_symbol_history",
+      "selected_tool": "get_symbol_history",
+      "tool_correct": true,
+      "expected_symbols": [
+        "ZZZZ"
+      ],
+      "extracted_symbols": [
+        "ZZZZ"
+      ],
+      "symbol_match": true,
+      "expected_grounded": false,
+      "grounded": false,
+      "grounded_match": true,
+      "citation_present": false,
+      "citation_in_answer": false,
+      "answer": "I could not find stored history for ZZZZ.",
+      "citations": []
+    },
+    {
+      "case_id": "a24",
+      "question": "Compare NVDA versus ZZZZ",
+      "expected_tool": "compare_symbols",
+      "selected_tool": "compare_symbols",
+      "tool_correct": true,
+      "expected_symbols": [
+        "NVDA",
+        "ZZZZ"
+      ],
+      "extracted_symbols": [
+        "NVDA",
+        "ZZZZ"
+      ],
+      "symbol_match": true,
+      "expected_grounded": true,
+      "grounded": true,
+      "grounded_match": true,
+      "citation_present": true,
+      "citation_in_answer": true,
+      "answer": "NVDA: latest 205.0 on 2026-06-20, window return 10.4109%, RSI 49.9 [sample-market:2026-06-20:NVDA].",
+      "citations": [
+        {
+          "source_id": "sample-market:2026-06-15:NVDA",
+          "citation": "[sample-market:2026-06-15:NVDA]",
+          "run_date": "2026-06-15",
+          "source": "market_history"
+        },
+        {
+          "source_id": "sample-market:2026-06-20:NVDA",
+          "citation": "[sample-market:2026-06-20:NVDA]",
+          "run_date": "2026-06-20",
+          "source": "market_history"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Deterministic router baseline, not an LLM tool-selection evaluation.",
+    "Sample fixture data only; no production database or live market data.",
+    "Grounded means the composer returned cited tool evidence or correctly abstained; it is not a human answer-quality judgment.",
+    "Latency excludes network, database, embedding, and LLM time."
+  ]
+}

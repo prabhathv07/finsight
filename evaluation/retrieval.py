@@ -29,6 +29,9 @@ Method = Literal["bm25", "tfidf", "hybrid", "hybrid_rerank"]
 _TOKEN_RE = re.compile(r"\^[a-z]{1,6}|[a-z]{1,6}=f|[a-z0-9]+(?:[./-][a-z0-9]+)*", re.IGNORECASE)
 _STOPWORDS = {
     "a",
+    "about",
+    "briefing",
+    "briefings",
     "an",
     "and",
     "are",
@@ -49,6 +52,10 @@ _STOPWORDS = {
     "of",
     "on",
     "or",
+    "please",
+    "say",
+    "show",
+    "tell",
     "that",
     "the",
     "this",
