@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/FastAPI-0.110-009688?logo=fastapi&logoColor=white" alt="FastAPI">
   <img src="https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
   <img src="https://img.shields.io/badge/Gemini-2.5_Flash-4285F4?logo=google&logoColor=white" alt="Gemini">
-  <img src="https://img.shields.io/badge/Tests-135_passing-brightgreen?logo=pytest&logoColor=white" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-146_passing-brightgreen?logo=pytest&logoColor=white" alt="Tests">
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT">
   </a>
@@ -31,7 +31,7 @@ FinSight is a production pre-market briefing system that runs automatically ever
 - **Generates pre-market commentary** with Gemini 2.5 Flash — every call is logged with the exact prompt, output, model name, latency, and status; failures fall back to a template so the briefing always sends
 - **Retrieval-augmented Q&A** — each briefing is chunked and embedded (`gemini-embedding-001`, 3072-dim) into a pgvector column; `POST /ask` retrieves the most relevant past chunks and answers with inline date citations
 - **Delivers HTML email** via Brevo (production, HTTPS — Render blocks SMTP) or Gmail SMTP (local); Resend remains a supported backend with double opt-in and per-address unsubscribe tokens
-- **135 tests** across 15 modules — fully offline using SQLite and deterministic fakes; no network or API keys needed
+- **146 tests** across 17 modules — fully offline using SQLite and deterministic fakes; no network or API keys needed
 
 ---
 
@@ -169,6 +169,17 @@ The `evaluation/` package compares BM25, TF-IDF cosine, hybrid reciprocal-rank f
 
 The `mcp_server/` package exposes read-only `search_briefings`, `get_symbol_history`, `compare_symbols`, and `explain_indicator` tools through the official MCP Python SDK v2 stdio transport. Sample mode is the default; database mode is explicit and SELECT-only. A deterministic agent router is evaluated on 24 labeled tool-selection cases. See [`docs/retrieval-mcp-proof.md`](docs/retrieval-mcp-proof.md) for architecture, commands, exact results, and limitations.
 
+### Optional LangChain integration and Kubernetes manifests
+
+The optional `langchain_integration/` package wraps the same read-only service as a LangChain `BaseRetriever`, four `StructuredTool` objects, and a structured-answer runnable returning a validated Pydantic model with citations. The default chain is deterministic and extractive, so the sample demo and tests run offline without a model call. `langchain-core` stays in `requirements-langchain.txt`; the production FastAPI app does not import it.
+
+```bash
+pip install -r requirements-langchain.txt
+python -m langchain_integration "How did semiconductors perform?" --top-k 3
+```
+
+`deploy/k8s/base/` contains Kustomize manifests for the single FastAPI service, with `/health` probes, resource requests/limits, ConfigMap/Secret wiring, and a ClusterIP Service. The manifests are validated by tests, not deployed to a cluster for this proof; production remains Render + Neon. Replicas stay at one and there is no HPA until shared rate-limit/state handling exists. See [`docs/langchain-kubernetes-proof.md`](docs/langchain-kubernetes-proof.md) and [`deploy/k8s/README.md`](deploy/k8s/README.md) for architecture, commands, and limitations.
+
 ---
 
 ## Email Delivery
@@ -186,7 +197,7 @@ Two backends share a common `send(subject, html, recipient)` interface:
 
 ## Test Suite
 
-**135 tests · 15 modules · fully offline** — SQLite in-process, fake providers, no API keys.
+**146 tests · 17 modules · fully offline** — SQLite in-process, fake providers, no API keys.
 
 | Module | What it covers |
 |---|---|
@@ -202,6 +213,8 @@ Two backends share a common `send(subject, html, recipient)` interface:
 | `test_retrieval_evaluation.py` | BM25/TF-IDF/hybrid/reranker ranking, metrics, fixture integrity |
 | `test_mcp_service.py` | Read-only MCP tools, validation, citations, sample/database modes, SDK tool listing/call |
 | `test_agent_evaluation.py` | Deterministic tool selection, symbol extraction, grounded answers, abstention |
+| `test_langchain_integration.py` | LangChain retriever metadata, structured tools, offline/fake-model structured answers |
+| `test_kubernetes_manifests.py` | Kustomize resources, probes, resources, placeholder Secret, no HPA |
 
 Run with:
 
@@ -286,7 +299,7 @@ finsight/
 │   ├── server.py                # MCP SDK v2 stdio server
 │   └── agent.py                 # deterministic router + cited composer
 ├── docs/retrieval-mcp-proof.md  # proof architecture, results, limitations
-├── tests/                       # 135 tests — 15 modules, all offline
+├── tests/                       # 146 tests — 17 modules, all offline
 ├── .github/workflows/
 │   ├── ci.yml                   # pytest on every push
 │   └── daily.yml                # cron 14:00 UTC Mon–Fri → run_briefing.py

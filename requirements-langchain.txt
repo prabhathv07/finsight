@@ -1,0 +1,4 @@
+# Optional LangChain integration dependency. Kept separate so the production
+# FastAPI/Render deployment does not change unless LangChain is explicitly used.
+-r requirements.txt
+langchain-core>=0.3,<2

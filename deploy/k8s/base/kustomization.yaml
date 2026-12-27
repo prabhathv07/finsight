@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Base for the single FinSight FastAPI service. The Secret and Ingress
+# examples are intentionally not included: create the Secret from real values
+# outside Git and add an Ingress only for a cluster/domain you control.
+resources:
+  - configmap.yaml
+  - deployment.yaml
+  - service.yaml
+
+commonLabels:
+  app.kubernetes.io/name: finsight
+  app.kubernetes.io/component: api
