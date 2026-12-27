@@ -6,10 +6,10 @@ This is a reproducible offline fixture evaluation. It is **not** production brie
 
 | Method | Recall@1 | Recall@3 | Recall@5 | MRR | nDCG@5 | Top-1 relevant | Relevant citations@3 | Expected terms@3 | Median latency | p95 latency |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| BM25 lexical | 0.613 | 0.929 | 0.982 | 0.902 | 0.854 | 0.821 | 0.565 | 0.929 | 0.110 ms | 0.177 ms |
-| TF-IDF cosine vector (offline sparse baseline) | 0.613 | 0.929 | 0.982 | 0.896 | 0.853 | 0.821 | 0.565 | 0.929 | 0.108 ms | 0.178 ms |
-| Hybrid BM25 + TF-IDF (RRF) | 0.613 | 0.929 | 0.982 | 0.902 | 0.858 | 0.821 | 0.565 | 0.929 | 0.110 ms | 0.177 ms |
-| Hybrid RRF + feature reranker | 0.720 | 0.952 | 1.000 | 0.964 | 0.914 | 0.929 | 0.565 | 0.964 | 0.144 ms | 0.238 ms |
+| BM25 lexical | 0.613 | 0.929 | 0.982 | 0.902 | 0.854 | 0.821 | 0.565 | 0.929 | 0.109 ms | 0.175 ms |
+| TF-IDF cosine vector (offline sparse baseline) | 0.613 | 0.929 | 0.982 | 0.896 | 0.853 | 0.821 | 0.565 | 0.929 | 0.109 ms | 0.168 ms |
+| Hybrid BM25 + TF-IDF (RRF) | 0.613 | 0.929 | 0.982 | 0.902 | 0.858 | 0.821 | 0.565 | 0.929 | 0.109 ms | 0.167 ms |
+| Hybrid RRF + feature reranker | 0.720 | 0.952 | 1.000 | 0.964 | 0.914 | 0.929 | 0.565 | 0.964 | 0.143 ms | 0.228 ms |
 
 ## Method notes
 

@@ -11,8 +11,8 @@ Router: deterministic rule-based baseline/mock. **This is not an LLM evaluation.
 | Grounded/abstention outcome accuracy | 1.000 |
 | Citation present when grounding expected | 1.000 |
 | Citation included in answer when grounding expected | 1.000 |
-| Median latency | 0.445 ms |
-| p95 latency | 2.265 ms |
+| Median latency | 0.538 ms |
+| p95 latency | 2.857 ms |
 
 ## Limitations
 

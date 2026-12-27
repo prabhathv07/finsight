@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/FastAPI-0.110-009688?logo=fastapi&logoColor=white" alt="FastAPI">
   <img src="https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
   <img src="https://img.shields.io/badge/Gemini-2.5_Flash-4285F4?logo=google&logoColor=white" alt="Gemini">
-  <img src="https://img.shields.io/badge/Tests-104_passing-brightgreen?logo=pytest&logoColor=white" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-135_passing-brightgreen?logo=pytest&logoColor=white" alt="Tests">
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT">
   </a>
@@ -31,7 +31,7 @@ FinSight is a production pre-market briefing system that runs automatically ever
 - **Generates pre-market commentary** with Gemini 2.5 Flash — every call is logged with the exact prompt, output, model name, latency, and status; failures fall back to a template so the briefing always sends
 - **Retrieval-augmented Q&A** — each briefing is chunked and embedded (`gemini-embedding-001`, 3072-dim) into a pgvector column; `POST /ask` retrieves the most relevant past chunks and answers with inline date citations
 - **Delivers HTML email** via Brevo (production, HTTPS — Render blocks SMTP) or Gmail SMTP (local); Resend remains a supported backend with double opt-in and per-address unsubscribe tokens
-- **104 tests** across 12 modules — fully offline using SQLite and deterministic fakes; no network or API keys needed
+- **135 tests** across 15 modules — fully offline using SQLite and deterministic fakes; no network or API keys needed
 
 ---
 
@@ -61,7 +61,7 @@ GitHub Actions cron  (14:00 UTC, Mon–Fri)
           │                                                        │ │ │
           │   RAG INDEXING (best-effort, on briefing write)        │ │ │
           │   chunk.py — split summary + commentary                │ │ │
-          │   embed.py — GeminiEmbedder (text-embedding-004)       │ │ │
+          │   embed.py — GeminiEmbedder (gemini-embedding-001)       │ │ │
           │   rag/store.py → briefing_chunks table (pgvector)      │ │ │
           │                                                        │ │ │
           └── DELIVERY ─────────────────────────────────────────────┘─┘─┘
@@ -163,6 +163,12 @@ curl -X POST "$BASE_URL/ask" \
 
 To bootstrap the index over briefings written before RAG existed, call `POST /rag/reindex` once after deploy.
 
+### Offline retrieval evaluation and read-only MCP proof
+
+The `evaluation/` package compares BM25, TF-IDF cosine, hybrid reciprocal-rank fusion, and a reranked hybrid on 36 labeled sample briefing chunks and 28 labeled queries. On that fixture, the reranked hybrid reached Recall@5 1.000, MRR 0.964, and nDCG@5 0.914. This is an offline sample evaluation, not a production Gemini/pgvector quality claim.
+
+The `mcp_server/` package exposes read-only `search_briefings`, `get_symbol_history`, `compare_symbols`, and `explain_indicator` tools through the official MCP Python SDK v2 stdio transport. Sample mode is the default; database mode is explicit and SELECT-only. A deterministic agent router is evaluated on 24 labeled tool-selection cases. See [`docs/retrieval-mcp-proof.md`](docs/retrieval-mcp-proof.md) for architecture, commands, exact results, and limitations.
+
 ---
 
 ## Email Delivery
@@ -180,7 +186,7 @@ Two backends share a common `send(subject, html, recipient)` interface:
 
 ## Test Suite
 
-**104 tests · 12 modules · fully offline** — SQLite in-process, fake providers, no API keys.
+**135 tests · 15 modules · fully offline** — SQLite in-process, fake providers, no API keys.
 
 | Module | What it covers |
 |---|---|
@@ -193,6 +199,9 @@ Two backends share a common `send(subject, html, recipient)` interface:
 | `test_rag.py` | Chunking, fake-embedder indexing, retrieval ranking, `/ask`, `/rag/reindex`; empty corpus path |
 | `test_delivery.py` | Email HTML rendering, subject format, multi-recipient send, per-failure recording |
 | `test_subscribe.py` | Subscribe → confirm → unsubscribe lifecycle; bad-token handling; home page render |
+| `test_retrieval_evaluation.py` | BM25/TF-IDF/hybrid/reranker ranking, metrics, fixture integrity |
+| `test_mcp_service.py` | Read-only MCP tools, validation, citations, sample/database modes, SDK tool listing/call |
+| `test_agent_evaluation.py` | Deterministic tool selection, symbol extraction, grounded answers, abstention |
 
 Run with:
 
@@ -266,7 +275,18 @@ finsight/
 │   ├── docker-compose.yml       # local Postgres on port 5433 (with pgvector)
 │   ├── render.yaml              # Render blueprint (web service config)
 │   └── init_db.py               # table creation helper
-├── tests/                       # 104 tests — 12 modules, all offline
+├── evaluation/
+│   ├── retrieval.py             # BM25, TF-IDF, hybrid RRF, feature reranker
+│   ├── run_retrieval.py         # labeled offline retrieval evaluation
+│   ├── run_agent.py             # deterministic tool-selection evaluation
+│   ├── fixtures/                # sample retrieval/agent datasets
+│   └── results/                 # generated JSON + Markdown eval reports
+├── mcp_server/
+│   ├── service.py               # bounded read-only sample/database tools
+│   ├── server.py                # MCP SDK v2 stdio server
+│   └── agent.py                 # deterministic router + cited composer
+├── docs/retrieval-mcp-proof.md  # proof architecture, results, limitations
+├── tests/                       # 135 tests — 15 modules, all offline
 ├── .github/workflows/
 │   ├── ci.yml                   # pytest on every push
 │   └── daily.yml                # cron 14:00 UTC Mon–Fri → run_briefing.py
@@ -274,7 +294,8 @@ finsight/
 ├── run_briefing.py              # CLI: ingest → compute → analyze → deliver
 ├── run_daily.py                 # CLI: ingest → compute only (no email)
 ├── requirements.txt
-├── requirements-dev.txt         # adds pytest, httpx, ruff
+├── requirements-dev.txt         # adds pytest, httpx, ruff, MCP SDK
+├── requirements-mcp.txt         # optional MCP server dependency set
 └── .env.example
 ```
 
