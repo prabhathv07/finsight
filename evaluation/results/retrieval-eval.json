@@ -1,0 +1,2812 @@
+{
+  "dataset": {
+    "name": "finsight-offline-retrieval-fixture-v1",
+    "description": "Deterministic sample briefing chunks for offline retrieval evaluation. The 2026-06-20 facts are derived from the labeled examples already in eval_rag.py; the remaining chunks are clearly labeled sample fixtures created to provide topical distractors. This is not production briefing history and must not be cited as live market data.",
+    "documents": 36,
+    "queries": 28,
+    "relevance_grades": "2 = primary evidence, 1 = supporting evidence",
+    "production_data": false
+  },
+  "configuration": {
+    "top_k": 5,
+    "latency_repeats_per_query": 20,
+    "methods": [
+      "bm25",
+      "tfidf",
+      "hybrid",
+      "hybrid_rerank"
+    ],
+    "vector_method": "TF-IDF cosine over sparse term vectors (offline; not neural embeddings)",
+    "hybrid_method": "Reciprocal-rank fusion, k=60",
+    "reranker": "Transparent features: query coverage, exact phrase, symbol/date match, source-type bonus"
+  },
+  "methods": {
+    "bm25": {
+      "label": "BM25 lexical",
+      "status": "run",
+      "metrics": {
+        "recall_at_1": 0.6130952380952381,
+        "recall_at_3": 0.9285714285714286,
+        "recall_at_5": 0.9821428571428571,
+        "mrr": 0.9017857142857143,
+        "ndcg_at_5": 0.8541546416774164,
+        "top1_relevant_rate": 0.8214285714285714,
+        "relevant_citation_rate_at_3": 0.5654761904761905,
+        "expected_term_coverage_at_3": 0.9285714285714286
+      },
+      "latency": {
+        "mean_ms": 0.11677605357160051,
+        "median_ms": 0.10930899998129462,
+        "p95_ms": 0.17492505012342005,
+        "min_ms": 0.08210300006794569,
+        "max_ms": 0.5456179999328015
+      },
+      "per_query": [
+        {
+          "query_id": "q01-semiconductors",
+          "question": "How did semiconductors perform?",
+          "ranked_source_ids": [
+            "sample-2026-06-12-semis-mixed",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            11.325329,
+            8.740831,
+            4.536991
+          ],
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7579237460681981,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q02-leading-sectors",
+          "question": "Which sectors were leading pre-market?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-healthcare",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            3.69285,
+            3.101941,
+            2.133937
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.58688267143572,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q03-vix-flat",
+          "question": "What was the VIX doing on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-05-28-vix-low",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-16-vix-spike",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            4.917388,
+            4.707724,
+            4.624093,
+            3.101941
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q04-top-gainers",
+          "question": "Which stocks were the top gainers?",
+          "ranked_source_ids": [
+            "sample-2026-06-01-gainers",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-11-yields"
+          ],
+          "scores": [
+            9.518618,
+            3.757929,
+            3.749466,
+            3.39857
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.6885288809404666,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q05-futures-open",
+          "question": "What were futures saying about the open?",
+          "ranked_source_ids": [
+            "sample-2026-06-01-futures",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-16-vix-spike",
+            "sample-2026-06-15-small-caps",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            23.771914,
+            12.721078,
+            12.669373,
+            11.954963,
+            4.788012
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7967075809905066,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q06-nvda-trend",
+          "question": "How was NVDA trending?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-05-29-nvda-demand",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-12-semis-mixed"
+          ],
+          "scores": [
+            4.889373,
+            3.241597,
+            3.146626,
+            2.904772,
+            2.761312
+          ],
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7579237460681981,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q07-gold-direction",
+          "question": "Was gold up or down on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-16-gold",
+            "sample-2026-06-02-dollar",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-05-staples"
+          ],
+          "scores": [
+            7.948446,
+            7.823624,
+            6.707026,
+            5.970364,
+            3.757929
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "ndcg_at_5": 0.4306765580733931,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.0,
+          "expected_term_coverage": 0.0
+        },
+        {
+          "query_id": "q08-main-risks",
+          "question": "What were the main risks flagged?",
+          "ranked_source_ids": [
+            "sample-2026-06-08-google",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            4.121057,
+            3.101941
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.5,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q09-energy",
+          "question": "How did energy stocks do on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-11-yields",
+            "sample-2026-06-05-tesla"
+          ],
+          "scores": [
+            5.710387,
+            4.382599,
+            3.757929,
+            3.39857,
+            3.216761
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.27541155237618664,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 0.0
+        },
+        {
+          "query_id": "q10-msft-rsi",
+          "question": "What was the RSI on MSFT?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-msft-rsi",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-05-29-msft-cloud",
+            "sample-2026-06-15-breadth"
+          ],
+          "scores": [
+            8.755237,
+            5.45397,
+            3.415692,
+            3.399726,
+            3.105346
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7967075809905066,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q11-banks-yields",
+          "question": "Why did banks rise when Treasury yields increased?",
+          "ranked_source_ids": [
+            "sample-2026-06-19-banks",
+            "sample-2026-06-10-banks",
+            "sample-2026-06-11-yields",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-18-utilities"
+          ],
+          "scores": [
+            31.480991,
+            23.519758,
+            15.115406,
+            12.659273,
+            12.436178
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q12-healthcare-defensive",
+          "question": "Which defensive sector held up during the cautious session?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-healthcare",
+            "sample-2026-06-05-staples",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-16-gold",
+            "sample-2026-06-09-apple"
+          ],
+          "scores": [
+            18.127939,
+            10.93155,
+            7.173621,
+            4.042924,
+            3.967698
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q13-utilities-rates",
+          "question": "Why did utilities lag?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-utilities"
+          ],
+          "scores": [
+            10.358463
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q14-oversold",
+          "question": "Which mega-cap stock looked oversold?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-msft-rsi",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            11.656552,
+            8.40686,
+            3.415692,
+            3.101941,
+            2.832991
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.9327783893101107,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q15-overbought",
+          "question": "Was NVDA overbought?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-17-msft-rsi",
+            "sample-2026-05-29-nvda-demand",
+            "sample-2026-06-15-breadth"
+          ],
+          "scores": [
+            12.582572,
+            5.979617,
+            3.476967,
+            3.241597,
+            2.904772
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q16-volatility-spike",
+          "question": "When did volatility spike and futures fall?",
+          "ranked_source_ids": [
+            "sample-2026-06-01-futures",
+            "sample-2026-06-16-vix-spike",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-15-small-caps",
+            "sample-2026-06-16-gold"
+          ],
+          "scores": [
+            21.124963,
+            19.428893,
+            15.554069,
+            8.90248,
+            8.64483
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q17-small-caps",
+          "question": "Did small caps outperform large caps?",
+          "ranked_source_ids": [
+            "sample-2026-06-15-small-caps"
+          ],
+          "scores": [
+            20.128414
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q18-yields-growth",
+          "question": "How did higher Treasury yields affect growth stocks?",
+          "ranked_source_ids": [
+            "sample-2026-06-11-yields",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-19-banks",
+            "sample-2026-05-28-gold-dollar"
+          ],
+          "scores": [
+            23.991028,
+            19.609799,
+            16.13624,
+            10.899515,
+            3.241597
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q19-oil-inventories",
+          "question": "Why did crude oil fall after the inventory report?",
+          "ranked_source_ids": [
+            "sample-2026-06-11-oil-inventories",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-05-tesla",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-17-msft-rsi"
+          ],
+          "scores": [
+            42.679199,
+            33.708637,
+            9.269548,
+            5.216892,
+            2.836026
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q20-apple-services",
+          "question": "What drove Apple shares?",
+          "ranked_source_ids": [
+            "sample-2026-06-09-apple",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-04-industrials",
+            "sample-2026-06-03-real-estate"
+          ],
+          "scores": [
+            5.55092,
+            3.69285,
+            2.887831,
+            2.887831,
+            2.836026
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q21-amazon-cloud",
+          "question": "How did AWS and retail margins affect Amazon?",
+          "ranked_source_ids": [
+            "sample-2026-06-09-amazon",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-05-tesla",
+            "sample-2026-06-15-breadth"
+          ],
+          "scores": [
+            18.9643,
+            3.895221,
+            3.825343,
+            3.69285
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q22-meta-ads",
+          "question": "What was happening with Meta advertising and AI spending?",
+          "ranked_source_ids": [
+            "sample-2026-06-08-meta",
+            "sample-2026-06-03-communication",
+            "sample-2026-06-08-google",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-12-discretionary"
+          ],
+          "scores": [
+            16.766381,
+            8.927258,
+            6.707026,
+            4.795716,
+            3.895221
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q23-tesla-deliveries",
+          "question": "Why did Tesla fall?",
+          "ranked_source_ids": [
+            "sample-2026-06-05-tesla"
+          ],
+          "scores": [
+            6.158096
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q24-crypto",
+          "question": "How did Bitcoin and Ether trade?",
+          "ranked_source_ids": [
+            "sample-2026-06-02-crypto"
+          ],
+          "scores": [
+            9.381684
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q25-dollar",
+          "question": "What did a stronger dollar index do to commodities?",
+          "ranked_source_ids": [
+            "sample-2026-06-02-dollar",
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-09-apple",
+            "sample-2026-06-02-crypto",
+            "sample-2026-06-16-gold"
+          ],
+          "scores": [
+            12.94884,
+            4.792569,
+            3.967698,
+            3.465429,
+            3.399726
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q26-real-estate",
+          "question": "Why did REITs and real estate shares slip?",
+          "ranked_source_ids": [
+            "sample-2026-06-03-real-estate",
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-04-industrials",
+            "sample-2026-06-18-healthcare"
+          ],
+          "scores": [
+            34.680879,
+            8.242115,
+            2.887831,
+            2.887831,
+            2.737798
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q27-copper",
+          "question": "Which materials shares rose with copper?",
+          "ranked_source_ids": [
+            "sample-2026-06-04-materials",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-12-semis-mixed",
+            "sample-2026-06-12-discretionary"
+          ],
+          "scores": [
+            18.425867,
+            4.915305,
+            4.664285,
+            4.510712,
+            2.887831
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q28-communication",
+          "question": "Why did communication services outperform?",
+          "ranked_source_ids": [
+            "sample-2026-06-03-communication",
+            "sample-2026-06-09-apple",
+            "sample-2026-06-19-energy"
+          ],
+          "scores": [
+            15.441214,
+            3.606357,
+            3.299401
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        }
+      ]
+    },
+    "tfidf": {
+      "label": "TF-IDF cosine vector (offline sparse baseline)",
+      "status": "run",
+      "metrics": {
+        "recall_at_1": 0.6130952380952381,
+        "recall_at_3": 0.9285714285714286,
+        "recall_at_5": 0.9821428571428571,
+        "mrr": 0.8958333333333334,
+        "ndcg_at_5": 0.8533421040516515,
+        "top1_relevant_rate": 0.8214285714285714,
+        "relevant_citation_rate_at_3": 0.5654761904761905,
+        "expected_term_coverage_at_3": 0.9285714285714286
+      },
+      "latency": {
+        "mean_ms": 0.11579439999910132,
+        "median_ms": 0.10890350006320659,
+        "p95_ms": 0.1676012500183786,
+        "min_ms": 0.08328399985657597,
+        "max_ms": 0.21612299997286755
+      },
+      "per_query": [
+        {
+          "query_id": "q01-semiconductors",
+          "question": "How did semiconductors perform?",
+          "ranked_source_ids": [
+            "sample-2026-06-12-semis-mixed",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            0.37174,
+            0.274254,
+            0.135696
+          ],
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7579237460681981,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q02-leading-sectors",
+          "question": "Which sectors were leading pre-market?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-healthcare",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            0.131973,
+            0.112394,
+            0.085891
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.58688267143572,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q03-vix-flat",
+          "question": "What was the VIX doing on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-05-28-vix-low",
+            "sample-2026-06-16-vix-spike",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            0.206684,
+            0.192599,
+            0.17759,
+            0.125518
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "ndcg_at_5": 0.5,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q04-top-gainers",
+          "question": "Which stocks were the top gainers?",
+          "ranked_source_ids": [
+            "sample-2026-06-01-gainers",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-11-yields"
+          ],
+          "scores": [
+            0.310723,
+            0.117816,
+            0.115727,
+            0.108227
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7967075809905066,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q05-futures-open",
+          "question": "What were futures saying about the open?",
+          "ranked_source_ids": [
+            "sample-2026-06-01-futures",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-16-vix-spike",
+            "sample-2026-06-15-small-caps",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            0.568796,
+            0.293015,
+            0.271198,
+            0.244963,
+            0.096504
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7967075809905066,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q06-nvda-trend",
+          "question": "How was NVDA trending?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-05-29-nvda-demand",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-12-semis-mixed"
+          ],
+          "scores": [
+            0.314894,
+            0.171187,
+            0.159265,
+            0.150842,
+            0.143435
+          ],
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7579237460681981,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q07-gold-direction",
+          "question": "Was gold up or down on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-16-gold",
+            "sample-2026-06-02-dollar",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-18-healthcare"
+          ],
+          "scores": [
+            0.235173,
+            0.217822,
+            0.17138,
+            0.155842,
+            0.110173
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "ndcg_at_5": 0.4306765580733931,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.0,
+          "expected_term_coverage": 0.0
+        },
+        {
+          "query_id": "q08-main-risks",
+          "question": "What were the main risks flagged?",
+          "ranked_source_ids": [
+            "sample-2026-06-08-google",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            0.217839,
+            0.161557
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.5,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q09-energy",
+          "question": "How did energy stocks do on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-11-yields",
+            "sample-2026-06-05-tesla"
+          ],
+          "scores": [
+            0.179485,
+            0.148735,
+            0.121827,
+            0.113931,
+            0.085877
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.27541155237618664,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 0.0
+        },
+        {
+          "query_id": "q10-msft-rsi",
+          "question": "What was the RSI on MSFT?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-msft-rsi",
+            "sample-2026-06-20-summary",
+            "sample-2026-05-29-msft-cloud",
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-06-15-breadth"
+          ],
+          "scores": [
+            0.385921,
+            0.213915,
+            0.135022,
+            0.134596,
+            0.115813
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7967075809905066,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q11-banks-yields",
+          "question": "Why did banks rise when Treasury yields increased?",
+          "ranked_source_ids": [
+            "sample-2026-06-19-banks",
+            "sample-2026-06-10-banks",
+            "sample-2026-06-11-yields",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-18-utilities"
+          ],
+          "scores": [
+            0.477135,
+            0.416023,
+            0.220697,
+            0.158562,
+            0.155924
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q12-healthcare-defensive",
+          "question": "Which defensive sector held up during the cautious session?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-healthcare",
+            "sample-2026-06-05-staples",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-16-gold",
+            "sample-2026-06-09-apple"
+          ],
+          "scores": [
+            0.380077,
+            0.213003,
+            0.141921,
+            0.088734,
+            0.084164
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q13-utilities-rates",
+          "question": "Why did utilities lag?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-utilities"
+          ],
+          "scores": [
+            0.422708
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q14-oversold",
+          "question": "Which mega-cap stock looked oversold?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-msft-rsi",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            0.270172,
+            0.219862,
+            0.072374,
+            0.069728,
+            0.059711
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.9327783893101107,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q15-overbought",
+          "question": "Was NVDA overbought?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-17-msft-rsi",
+            "sample-2026-05-29-nvda-demand",
+            "sample-2026-06-15-breadth"
+          ],
+          "scores": [
+            0.416797,
+            0.166243,
+            0.103232,
+            0.086021,
+            0.075798
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q16-volatility-spike",
+          "question": "When did volatility spike and futures fall?",
+          "ranked_source_ids": [
+            "sample-2026-06-01-futures",
+            "sample-2026-06-16-vix-spike",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-16-gold",
+            "sample-2026-06-15-small-caps"
+          ],
+          "scores": [
+            0.417299,
+            0.39035,
+            0.291337,
+            0.197897,
+            0.147249
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q17-small-caps",
+          "question": "Did small caps outperform large caps?",
+          "ranked_source_ids": [
+            "sample-2026-06-15-small-caps"
+          ],
+          "scores": [
+            0.481495
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q18-yields-growth",
+          "question": "How did higher Treasury yields affect growth stocks?",
+          "ranked_source_ids": [
+            "sample-2026-06-11-yields",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-19-banks",
+            "sample-2026-05-28-gold-dollar"
+          ],
+          "scores": [
+            0.433637,
+            0.328528,
+            0.257273,
+            0.168209,
+            0.057613
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q19-oil-inventories",
+          "question": "Why did crude oil fall after the inventory report?",
+          "ranked_source_ids": [
+            "sample-2026-06-11-oil-inventories",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-05-tesla",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-17-msft-rsi"
+          ],
+          "scores": [
+            0.564323,
+            0.453711,
+            0.093576,
+            0.055523,
+            0.03048
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q20-apple-services",
+          "question": "What drove Apple shares?",
+          "ranked_source_ids": [
+            "sample-2026-06-09-apple",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-03-real-estate"
+          ],
+          "scores": [
+            0.28851,
+            0.159194,
+            0.091247,
+            0.088188,
+            0.087946
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q21-amazon-cloud",
+          "question": "How did AWS and retail margins affect Amazon?",
+          "ranked_source_ids": [
+            "sample-2026-06-09-amazon",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-05-tesla"
+          ],
+          "scores": [
+            0.559407,
+            0.101181,
+            0.097025,
+            0.095598
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q22-meta-ads",
+          "question": "What was happening with Meta advertising and AI spending?",
+          "ranked_source_ids": [
+            "sample-2026-06-08-meta",
+            "sample-2026-06-03-communication",
+            "sample-2026-06-08-google",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-12-discretionary"
+          ],
+          "scores": [
+            0.523636,
+            0.277886,
+            0.172203,
+            0.157959,
+            0.117761
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q23-tesla-deliveries",
+          "question": "Why did Tesla fall?",
+          "ranked_source_ids": [
+            "sample-2026-06-05-tesla"
+          ],
+          "scores": [
+            0.365012
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q24-crypto",
+          "question": "How did Bitcoin and Ether trade?",
+          "ranked_source_ids": [
+            "sample-2026-06-02-crypto"
+          ],
+          "scores": [
+            0.362834
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q25-dollar",
+          "question": "What did a stronger dollar index do to commodities?",
+          "ranked_source_ids": [
+            "sample-2026-06-02-dollar",
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-09-apple",
+            "sample-2026-06-19-banks",
+            "sample-2026-06-16-gold"
+          ],
+          "scores": [
+            0.395932,
+            0.153593,
+            0.112702,
+            0.091848,
+            0.084022
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q26-real-estate",
+          "question": "Why did REITs and real estate shares slip?",
+          "ranked_source_ids": [
+            "sample-2026-06-03-real-estate",
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-18-healthcare"
+          ],
+          "scores": [
+            0.571391,
+            0.125773,
+            0.034946,
+            0.033774,
+            0.033563
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q27-copper",
+          "question": "Which materials shares rose with copper?",
+          "ranked_source_ids": [
+            "sample-2026-06-04-materials",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-12-semis-mixed",
+            "sample-2026-06-12-discretionary"
+          ],
+          "scores": [
+            0.542072,
+            0.079407,
+            0.079189,
+            0.074918,
+            0.053437
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q28-communication",
+          "question": "Why did communication services outperform?",
+          "ranked_source_ids": [
+            "sample-2026-06-03-communication",
+            "sample-2026-06-09-apple",
+            "sample-2026-06-19-energy"
+          ],
+          "scores": [
+            0.541717,
+            0.094996,
+            0.089448
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        }
+      ]
+    },
+    "hybrid": {
+      "label": "Hybrid BM25 + TF-IDF (RRF)",
+      "status": "run",
+      "metrics": {
+        "recall_at_1": 0.6130952380952381,
+        "recall_at_3": 0.9285714285714286,
+        "recall_at_5": 0.9821428571428571,
+        "mrr": 0.9017857142857143,
+        "ndcg_at_5": 0.8580181666792035,
+        "top1_relevant_rate": 0.8214285714285714,
+        "relevant_citation_rate_at_3": 0.5654761904761905,
+        "expected_term_coverage_at_3": 0.9285714285714286
+      },
+      "latency": {
+        "mean_ms": 0.11568431071436537,
+        "median_ms": 0.10905800002092292,
+        "p95_ms": 0.16715825004212082,
+        "min_ms": 0.08324500004164292,
+        "max_ms": 0.2219930001956527
+      },
+      "per_query": [
+        {
+          "query_id": "q01-semiconductors",
+          "question": "How did semiconductors perform?",
+          "ranked_source_ids": [
+            "sample-2026-06-12-semis-mixed",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746
+          ],
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7579237460681981,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q02-leading-sectors",
+          "question": "Which sectors were leading pre-market?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-healthcare",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.58688267143572,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q03-vix-flat",
+          "question": "What was the VIX doing on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-05-28-vix-low",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-16-vix-spike",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            0.032787,
+            0.032002,
+            0.032002,
+            0.03125
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q04-top-gainers",
+          "question": "Which stocks were the top gainers?",
+          "ranked_source_ids": [
+            "sample-2026-06-01-gainers",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-11-yields"
+          ],
+          "scores": [
+            0.032787,
+            0.032002,
+            0.032002,
+            0.03125
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7967075809905066,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q05-futures-open",
+          "question": "What were futures saying about the open?",
+          "ranked_source_ids": [
+            "sample-2026-06-01-futures",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-16-vix-spike",
+            "sample-2026-06-15-small-caps",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03125,
+            0.030769
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7967075809905066,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q06-nvda-trend",
+          "question": "How was NVDA trending?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-05-29-nvda-demand",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-12-semis-mixed"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03125,
+            0.030769
+          ],
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7579237460681981,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q07-gold-direction",
+          "question": "Was gold up or down on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-16-gold",
+            "sample-2026-06-02-dollar",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-18-healthcare"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03125,
+            0.030536
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "ndcg_at_5": 0.4306765580733931,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.0,
+          "expected_term_coverage": 0.0
+        },
+        {
+          "query_id": "q08-main-risks",
+          "question": "What were the main risks flagged?",
+          "ranked_source_ids": [
+            "sample-2026-06-08-google",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            0.032787,
+            0.032258
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.5,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q09-energy",
+          "question": "How did energy stocks do on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-11-yields",
+            "sample-2026-06-05-tesla"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03125,
+            0.030769
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.27541155237618664,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 0.0
+        },
+        {
+          "query_id": "q10-msft-rsi",
+          "question": "What was the RSI on MSFT?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-msft-rsi",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-05-29-msft-cloud",
+            "sample-2026-06-15-breadth"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031498,
+            0.031498,
+            0.030769
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7967075809905066,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q11-banks-yields",
+          "question": "Why did banks rise when Treasury yields increased?",
+          "ranked_source_ids": [
+            "sample-2026-06-19-banks",
+            "sample-2026-06-10-banks",
+            "sample-2026-06-11-yields",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-18-utilities"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03125,
+            0.030769
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q12-healthcare-defensive",
+          "question": "Which defensive sector held up during the cautious session?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-healthcare",
+            "sample-2026-06-05-staples",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-16-gold",
+            "sample-2026-06-09-apple"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03125,
+            0.030769
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q13-utilities-rates",
+          "question": "Why did utilities lag?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-utilities"
+          ],
+          "scores": [
+            0.032787
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q14-oversold",
+          "question": "Which mega-cap stock looked oversold?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-msft-rsi",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031498,
+            0.031498,
+            0.030769
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.9327783893101107,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q15-overbought",
+          "question": "Was NVDA overbought?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-17-msft-rsi",
+            "sample-2026-05-29-nvda-demand",
+            "sample-2026-06-15-breadth"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03125,
+            0.030769
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q16-volatility-spike",
+          "question": "When did volatility spike and futures fall?",
+          "ranked_source_ids": [
+            "sample-2026-06-01-futures",
+            "sample-2026-06-16-vix-spike",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-16-gold",
+            "sample-2026-06-15-small-caps"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03101,
+            0.03101
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q17-small-caps",
+          "question": "Did small caps outperform large caps?",
+          "ranked_source_ids": [
+            "sample-2026-06-15-small-caps"
+          ],
+          "scores": [
+            0.032787
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q18-yields-growth",
+          "question": "How did higher Treasury yields affect growth stocks?",
+          "ranked_source_ids": [
+            "sample-2026-06-11-yields",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-19-banks",
+            "sample-2026-05-28-gold-dollar"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03125,
+            0.030769
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q19-oil-inventories",
+          "question": "Why did crude oil fall after the inventory report?",
+          "ranked_source_ids": [
+            "sample-2026-06-11-oil-inventories",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-05-tesla",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-17-msft-rsi"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03125,
+            0.030769
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q20-apple-services",
+          "question": "What drove Apple shares?",
+          "ranked_source_ids": [
+            "sample-2026-06-09-apple",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-19-energy"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.030769,
+            0.03055
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q21-amazon-cloud",
+          "question": "How did AWS and retail margins affect Amazon?",
+          "ranked_source_ids": [
+            "sample-2026-06-09-amazon",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-05-tesla"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031498,
+            0.031498
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q22-meta-ads",
+          "question": "What was happening with Meta advertising and AI spending?",
+          "ranked_source_ids": [
+            "sample-2026-06-08-meta",
+            "sample-2026-06-03-communication",
+            "sample-2026-06-08-google",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-12-discretionary"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03125,
+            0.030769
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q23-tesla-deliveries",
+          "question": "Why did Tesla fall?",
+          "ranked_source_ids": [
+            "sample-2026-06-05-tesla"
+          ],
+          "scores": [
+            0.032787
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q24-crypto",
+          "question": "How did Bitcoin and Ether trade?",
+          "ranked_source_ids": [
+            "sample-2026-06-02-crypto"
+          ],
+          "scores": [
+            0.032787
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q25-dollar",
+          "question": "What did a stronger dollar index do to commodities?",
+          "ranked_source_ids": [
+            "sample-2026-06-02-dollar",
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-09-apple",
+            "sample-2026-06-19-banks",
+            "sample-2026-06-02-crypto"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.030777,
+            0.030777
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q26-real-estate",
+          "question": "Why did REITs and real estate shares slip?",
+          "ranked_source_ids": [
+            "sample-2026-06-03-real-estate",
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-04-industrials"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.030777,
+            0.030777
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q27-copper",
+          "question": "Which materials shares rose with copper?",
+          "ranked_source_ids": [
+            "sample-2026-06-04-materials",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-12-semis-mixed",
+            "sample-2026-06-12-discretionary"
+          ],
+          "scores": [
+            0.032787,
+            0.032002,
+            0.032002,
+            0.03125,
+            0.030769
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q28-communication",
+          "question": "Why did communication services outperform?",
+          "ranked_source_ids": [
+            "sample-2026-06-03-communication",
+            "sample-2026-06-09-apple",
+            "sample-2026-06-19-energy"
+          ],
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "label": "Hybrid RRF + feature reranker",
+      "status": "run",
+      "metrics": {
+        "recall_at_1": 0.7202380952380952,
+        "recall_at_3": 0.9523809523809523,
+        "recall_at_5": 1.0,
+        "mrr": 0.9642857142857143,
+        "ndcg_at_5": 0.9143360091434773,
+        "top1_relevant_rate": 0.9285714285714286,
+        "relevant_citation_rate_at_3": 0.5654761904761905,
+        "expected_term_coverage_at_3": 0.9642857142857143
+      },
+      "latency": {
+        "mean_ms": 0.15462037501013778,
+        "median_ms": 0.14277399998263718,
+        "p95_ms": 0.22801710005069245,
+        "min_ms": 0.09766600010152615,
+        "max_ms": 0.4232839999076532
+      },
+      "per_query": [
+        {
+          "query_id": "q01-semiconductors",
+          "question": "How did semiconductors perform?",
+          "ranked_source_ids": [
+            "sample-2026-06-12-semis-mixed",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            1.148372,
+            1.130886,
+            1.044927
+          ],
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7579237460681981,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q02-leading-sectors",
+          "question": "Which sectors were leading pre-market?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-healthcare",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            1.093825,
+            1.077085,
+            1.030474
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.58688267143572,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q03-vix-flat",
+          "question": "What was the VIX doing on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-06-20-summary",
+            "sample-2026-06-20-commentary",
+            "sample-2026-05-28-vix-low",
+            "sample-2026-06-16-vix-spike"
+          ],
+          "scores": [
+            1.210948,
+            1.096352,
+            1.065124,
+            1.040879
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q04-top-gainers",
+          "question": "Which stocks were the top gainers?",
+          "ranked_source_ids": [
+            "sample-2026-06-01-gainers",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-11-yields"
+          ],
+          "scores": [
+            1.129829,
+            1.09993,
+            1.069936,
+            1.046632
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7967075809905066,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q05-futures-open",
+          "question": "What were futures saying about the open?",
+          "ranked_source_ids": [
+            "sample-2026-06-01-futures",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-16-vix-spike",
+            "sample-2026-06-15-small-caps",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            1.164855,
+            1.122735,
+            1.111382,
+            1.096227,
+            1.024775
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7967075809905066,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q06-nvda-trend",
+          "question": "How was NVDA trending?",
+          "ranked_source_ids": [
+            "sample-2026-05-29-nvda-demand",
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-12-semis-mixed"
+          ],
+          "scores": [
+            1.207284,
+            1.195204,
+            1.176181,
+            1.16156,
+            1.161366
+          ],
+          "recall_at_1": 0.3333333333333333,
+          "recall_at_3": 0.6666666666666666,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7075790686744426,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q07-gold-direction",
+          "question": "Was gold up or down on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-06-20-summary",
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-16-gold",
+            "sample-2026-06-02-dollar",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            1.147251,
+            1.110184,
+            1.093912,
+            1.077132,
+            1.052949
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q08-main-risks",
+          "question": "What were the main risks flagged?",
+          "ranked_source_ids": [
+            "sample-2026-06-08-google",
+            "sample-2026-06-20-commentary"
+          ],
+          "scores": [
+            1.094339,
+            1.077134
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg_at_5": 0.6309297535714574,
+          "top1_relevant": 0.0,
+          "relevant_citation_rate": 0.5,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q09-energy",
+          "question": "How did energy stocks do on 2026-06-20?",
+          "ranked_source_ids": [
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-11-yields"
+          ],
+          "scores": [
+            1.23589,
+            1.078402,
+            1.062134,
+            1.052385,
+            1.046638
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.631251450669265,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 0.0
+        },
+        {
+          "query_id": "q10-msft-rsi",
+          "question": "What was the RSI on MSFT?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-msft-rsi",
+            "sample-2026-06-20-summary",
+            "sample-2026-05-29-msft-cloud",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-17-nvda-rsi"
+          ],
+          "scores": [
+            1.319141,
+            1.299539,
+            1.154224,
+            1.131683,
+            1.08424
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.7967075809905066,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q11-banks-yields",
+          "question": "Why did banks rise when Treasury yields increased?",
+          "ranked_source_ids": [
+            "sample-2026-06-19-banks",
+            "sample-2026-06-11-yields",
+            "sample-2026-06-10-banks",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-18-utilities"
+          ],
+          "scores": [
+            1.165093,
+            1.063859,
+            1.063518,
+            1.034822,
+            1.020156
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.9639404333166532,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q12-healthcare-defensive",
+          "question": "Which defensive sector held up during the cautious session?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-healthcare",
+            "sample-2026-06-05-staples",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-16-gold",
+            "sample-2026-06-09-apple"
+          ],
+          "scores": [
+            1.168952,
+            1.101227,
+            1.056998,
+            1.012971,
+            0.998228
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q13-utilities-rates",
+          "question": "Why did utilities lag?",
+          "ranked_source_ids": [
+            "sample-2026-06-18-utilities"
+          ],
+          "scores": [
+            1.130423
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q14-oversold",
+          "question": "Which mega-cap stock looked oversold?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-msft-rsi",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-06-20-summary"
+          ],
+          "scores": [
+            1.11827,
+            1.094498,
+            1.029864,
+            1.000175,
+            0.977354
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 0.9327783893101107,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q15-overbought",
+          "question": "Was NVDA overbought?",
+          "ranked_source_ids": [
+            "sample-2026-06-17-nvda-rsi",
+            "sample-2026-06-20-summary",
+            "sample-2026-05-29-nvda-demand",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-12-semis-mixed"
+          ],
+          "scores": [
+            1.290417,
+            1.210017,
+            1.146453,
+            1.131442,
+            1.117076
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q16-volatility-spike",
+          "question": "When did volatility spike and futures fall?",
+          "ranked_source_ids": [
+            "sample-2026-06-16-vix-spike",
+            "sample-2026-06-01-futures",
+            "sample-2026-06-20-summary",
+            "sample-2026-06-15-small-caps",
+            "sample-2026-06-16-gold"
+          ],
+          "scores": [
+            1.124261,
+            1.110417,
+            1.098545,
+            1.044843,
+            1.024636
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q17-small-caps",
+          "question": "Did small caps outperform large caps?",
+          "ranked_source_ids": [
+            "sample-2026-06-15-small-caps"
+          ],
+          "scores": [
+            1.175481
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q18-yields-growth",
+          "question": "How did higher Treasury yields affect growth stocks?",
+          "ranked_source_ids": [
+            "sample-2026-06-11-yields",
+            "sample-2026-06-18-utilities",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-19-banks",
+            "sample-2026-05-28-gold-dollar"
+          ],
+          "scores": [
+            1.197934,
+            1.136699,
+            1.098511,
+            1.060793,
+            0.994261
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q19-oil-inventories",
+          "question": "Why did crude oil fall after the inventory report?",
+          "ranked_source_ids": [
+            "sample-2026-06-11-oil-inventories",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-05-tesla",
+            "sample-2026-06-20-commentary",
+            "sample-2026-06-10-health-insurers"
+          ],
+          "scores": [
+            1.180564,
+            1.104325,
+            1.047617,
+            1.008397,
+            0.977109
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q20-apple-services",
+          "question": "What drove Apple shares?",
+          "ranked_source_ids": [
+            "sample-2026-06-09-apple",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-04-industrials"
+          ],
+          "scores": [
+            1.095839,
+            1.077723,
+            1.061233,
+            1.031386,
+            1.024757
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q21-amazon-cloud",
+          "question": "How did AWS and retail margins affect Amazon?",
+          "ranked_source_ids": [
+            "sample-2026-06-09-amazon",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-05-tesla",
+            "sample-2026-06-15-breadth"
+          ],
+          "scores": [
+            1.184559,
+            1.053867,
+            1.03061,
+            1.030479
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q22-meta-ads",
+          "question": "What was happening with Meta advertising and AI spending?",
+          "ranked_source_ids": [
+            "sample-2026-06-08-meta",
+            "sample-2026-06-03-communication",
+            "sample-2026-06-15-breadth",
+            "sample-2026-06-08-google",
+            "sample-2026-06-12-discretionary"
+          ],
+          "scores": [
+            1.284524,
+            1.195076,
+            1.124079,
+            1.077133,
+            1.008475
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q23-tesla-deliveries",
+          "question": "Why did Tesla fall?",
+          "ranked_source_ids": [
+            "sample-2026-06-05-tesla"
+          ],
+          "scores": [
+            1.096523
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q24-crypto",
+          "question": "How did Bitcoin and Ether trade?",
+          "ranked_source_ids": [
+            "sample-2026-06-02-crypto"
+          ],
+          "scores": [
+            1.159745
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 1.0,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q25-dollar",
+          "question": "What did a stronger dollar index do to commodities?",
+          "ranked_source_ids": [
+            "sample-2026-06-02-dollar",
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-09-apple",
+            "sample-2026-06-02-crypto",
+            "sample-2026-06-19-banks"
+          ],
+          "scores": [
+            1.175396,
+            1.063817,
+            1.047334,
+            1.017233,
+            1.017069
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.6666666666666666,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q26-real-estate",
+          "question": "Why did REITs and real estate shares slip?",
+          "ranked_source_ids": [
+            "sample-2026-06-03-real-estate",
+            "sample-2026-05-28-gold-dollar",
+            "sample-2026-06-12-discretionary",
+            "sample-2026-06-04-industrials",
+            "sample-2026-06-19-energy"
+          ],
+          "scores": [
+            1.143429,
+            1.047953,
+            1.026891,
+            0.997318,
+            0.997123
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q27-copper",
+          "question": "Which materials shares rose with copper?",
+          "ranked_source_ids": [
+            "sample-2026-06-04-materials",
+            "sample-2026-06-03-real-estate",
+            "sample-2026-06-19-energy",
+            "sample-2026-06-12-semis-mixed",
+            "sample-2026-06-12-discretionary"
+          ],
+          "scores": [
+            1.184542,
+            1.083057,
+            1.082806,
+            1.059711,
+            1.007403
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        },
+        {
+          "query_id": "q28-communication",
+          "question": "Why did communication services outperform?",
+          "ranked_source_ids": [
+            "sample-2026-06-03-communication",
+            "sample-2026-06-09-apple",
+            "sample-2026-06-19-energy"
+          ],
+          "scores": [
+            1.148542,
+            1.053572,
+            1.037643
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg_at_5": 1.0,
+          "top1_relevant": 1.0,
+          "relevant_citation_rate": 0.3333333333333333,
+          "expected_term_coverage": 1.0
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Sample fixture corpus, not production briefing history.",
+    "TF-IDF is a sparse offline vector baseline; it does not estimate Gemini embedding or pgvector quality.",
+    "Citation metrics are proxies based on labeled relevance and expected terms, not human judgments of generated answers.",
+    "Latency is local in-memory search over the fixture corpus and excludes network, database, embedding, and LLM time.",
+    "The fixture is small enough for regression testing, not for claiming production retrieval quality."
+  ]
+}

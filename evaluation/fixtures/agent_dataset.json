@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "SOXX"
+      ],
+      "expected_tool": "search_briefings",
+      "id": "a01",
+      "question": "How did semiconductors perform?"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [],
+      "expected_tool": "search_briefings",
+      "id": "a02",
+      "question": "What were the main risks flagged in the briefings?"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [],
+      "expected_tool": "search_briefings",
+      "id": "a03",
+      "question": "Why did utilities lag when yields rose?"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "TSLA"
+      ],
+      "expected_tool": "search_briefings",
+      "id": "a04",
+      "question": "What happened with Tesla deliveries and margins?"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [],
+      "expected_tool": "search_briefings",
+      "id": "a05",
+      "question": "How did Bitcoin and Ether trade?"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "NVDA"
+      ],
+      "expected_tool": "get_symbol_history",
+      "id": "a06",
+      "question": "Show NVDA price history for recent sessions"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "MSFT"
+      ],
+      "expected_tool": "get_symbol_history",
+      "id": "a07",
+      "question": "What is MSFT recent prices trend?"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "JPM"
+      ],
+      "expected_tool": "get_symbol_history",
+      "id": "a08",
+      "question": "Show JPM history over the past sessions"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "NVDA",
+        "MSFT"
+      ],
+      "expected_tool": "compare_symbols",
+      "id": "a09",
+      "question": "Compare NVDA versus MSFT"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "AMD",
+        "AVGO"
+      ],
+      "expected_tool": "compare_symbols",
+      "id": "a10",
+      "question": "Compare AMD against AVGO"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "AAPL",
+        "AMZN",
+        "META"
+      ],
+      "expected_tool": "compare_symbols",
+      "id": "a11",
+      "question": "Compare AAPL, AMZN and META relative to each other"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "NVDA"
+      ],
+      "expected_tool": "explain_indicator",
+      "id": "a12",
+      "question": "Explain what RSI means for NVDA"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [],
+      "expected_tool": "explain_indicator",
+      "id": "a13",
+      "question": "What does MA20 mean?"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "MSFT"
+      ],
+      "expected_tool": "explain_indicator",
+      "id": "a14",
+      "question": "Interpret MA50 for MSFT"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "AMD"
+      ],
+      "expected_tool": "explain_indicator",
+      "id": "a15",
+      "question": "Explain MA9 for AMD"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [],
+      "expected_tool": "search_briefings",
+      "id": "a16",
+      "question": "Which sectors were leading pre-market?"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [],
+      "expected_tool": "search_briefings",
+      "id": "a17",
+      "question": "Why did crude oil fall after inventories built?"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [],
+      "expected_tool": "search_briefings",
+      "id": "a18",
+      "question": "How did communication services outperform?"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "SOXX"
+      ],
+      "expected_tool": "get_symbol_history",
+      "id": "a19",
+      "question": "Show SOXX history for recent sessions"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "SOXX",
+        "XLE"
+      ],
+      "expected_tool": "compare_symbols",
+      "id": "a20",
+      "question": "Compare SOXX versus XLE"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [],
+      "expected_tool": "explain_indicator",
+      "id": "a21",
+      "question": "What is the meaning of RSI?"
+    },
+    {
+      "expect_grounded": false,
+      "expected_symbols": [],
+      "expected_tool": "search_briefings",
+      "id": "a22",
+      "question": "What did the briefings say about quantum computing breakthroughs?"
+    },
+    {
+      "expect_grounded": false,
+      "expected_symbols": [
+        "ZZZZ"
+      ],
+      "expected_tool": "get_symbol_history",
+      "id": "a23",
+      "question": "Show ZZZZ history for recent sessions"
+    },
+    {
+      "expect_grounded": true,
+      "expected_symbols": [
+        "NVDA",
+        "ZZZZ"
+      ],
+      "expected_tool": "compare_symbols",
+      "id": "a24",
+      "question": "Compare NVDA versus ZZZZ"
+    }
+  ],
+  "description": "Labeled offline tool-selection cases for the deterministic FinSight router. Sample data only; not an LLM evaluation.",
+  "name": "finsight-deterministic-agent-fixture-v1"
+}

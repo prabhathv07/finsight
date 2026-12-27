@@ -1,0 +1,4 @@
+# Optional read-only MCP server dependency. Kept separate so the production
+# FastAPI/Render deployment does not change unless MCP is explicitly deployed.
+-r requirements.txt
+mcp>=2,<3
